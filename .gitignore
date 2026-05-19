@@ -1,0 +1,6 @@
+.DS_Store
+exports/*.html
+exports/*.zip
+node_modules/
+*.log
+.env

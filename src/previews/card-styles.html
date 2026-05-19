@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Button Style Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#080010;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;font-family:'Rajdhani',sans-serif;}
+
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:800px;width:100%;}
+
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;}
+.card-label{font-family:'Orbitron',monospace;font-size:9px;letter-spacing:3px;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:4px;}
+.card-name{font-family:'Orbitron',monospace;font-size:15px;font-weight:900;color:#fff;margin-bottom:2px;}
+.card-desc{font-size:12px;color:rgba(255,255,255,.38);line-height:1.6;margin-bottom:6px;}
+
+/* shared button skeleton */
+.btn-preview{width:100%;cursor:pointer;position:relative;display:block;margin-bottom:8px;}
+.btn-preview:last-child{margin-bottom:0;}
+.btn-inner{padding:14px 20px;display:flex;align-items:center;gap:12px;position:relative;overflow:hidden;}
+.btn-lbl{flex:1;font-weight:600;font-size:14px;}
+.btn-arr{opacity:.5;font-size:11px;}
+.btn-ico{font-size:17px;flex-shrink:0;}
+
+/* ══════════════════════════════════
+   STYLE 1 — OBSIDIAN
+   Razor top-edge accent, floating dark panel, soft underbelly glow
+══════════════════════════════════ */
+.s1 .btn-inner{
+  background:linear-gradient(180deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.02) 100%);
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,.06);
+  border-top:1.5px solid rgba(0,255,255,.55);
+  box-shadow:0 18px 40px -8px rgba(0,0,0,.7), 0 2px 0 rgba(0,255,255,.12);
+  color:#fff;
+  backdrop-filter:blur(12px);
+}
+.s1 .btn-inner::before{
+  content:'';position:absolute;inset:0;border-radius:12px;
+  background:linear-gradient(90deg,transparent 0%,rgba(0,255,255,.04) 50%,transparent 100%);
+  pointer-events:none;
+}
+.s1 .btn-preview:hover .btn-inner{
+  border-top-color:rgba(0,255,255,.9);
+  box-shadow:0 20px 50px -8px rgba(0,0,0,.8), 0 0 20px rgba(0,255,255,.18);
+  transform:translateY(-2px);
+  transition:all .2s;
+}
+
+/* ══════════════════════════════════
+   STYLE 2 — SLASH
+   Parallelogram skew, bold diagonal energy, color-blocked with accent
+══════════════════════════════════ */
+.s2 .btn-preview{margin-bottom:12px;}
+.s2 .btn-inner{
+  background:transparent;
+  border:none;
+  color:#fff;
+  padding:0;
+  overflow:visible;
+  position:relative;
+}
+.s2 .btn-inner::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(255,0,170,.18) 0%,rgba(0,255,255,.18) 100%);
+  clip-path:polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+  border:1px solid rgba(0,255,255,.3);
+  transition:all .2s;
+}
+.s2 .btn-inner::after{
+  content:'';
+  position:absolute;
+  left:0;top:0;bottom:0;
+  width:4px;
+  background:linear-gradient(180deg,#ff00aa,#00ffff);
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+}
+.s2 .btn-inner .btn-content{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 20px 14px 24px;
+  position:relative;z-index:1;
+}
+.s2 .btn-preview:hover .btn-inner::before{
+  background:linear-gradient(135deg,rgba(255,0,170,.32) 0%,rgba(0,255,255,.32) 100%);
+  border-color:rgba(0,255,255,.6);
+}
+
+/* ══════════════════════════════════
+   STYLE 3 — HAZE
+   Ambient color bloom behind frosted glass, the glow IS the button
+══════════════════════════════════ */
+.s3 .btn-preview{margin-bottom:16px;}
+.s3 .btn-haze-wrap{position:relative;}
+.s3 .btn-haze-bloom{
+  position:absolute;
+  inset:-12px -16px;
+  border-radius:24px;
+  opacity:.45;
+  filter:blur(18px);
+  transition:opacity .2s, filter .2s;
+  pointer-events:none;
+}
+.s3 .btn-preview:nth-child(1) .btn-haze-bloom{background:radial-gradient(ellipse,#00ffff 0%,transparent 70%);}
+.s3 .btn-preview:nth-child(2) .btn-haze-bloom{background:radial-gradient(ellipse,#ff00aa 0%,transparent 70%);}
+.s3 .btn-preview:nth-child(3) .btn-haze-bloom{background:radial-gradient(ellipse,#ff6600 0%,transparent 70%);}
+.s3 .btn-inner{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:14px;
+  backdrop-filter:blur(20px) saturate(150%);
+  color:#fff;
+  position:relative;z-index:1;
+}
+.s3 .btn-preview:hover .btn-haze-bloom{opacity:.75;filter:blur(24px);}
+.s3 .btn-preview:hover .btn-inner{border-color:rgba(255,255,255,.3);}
+
+/* ══════════════════════════════════
+   STYLE 4 — CHIP
+   PCB microchip aesthetic — notched corners, circuit traces, mono data feel
+══════════════════════════════════ */
+.s4 .btn-inner{
+  background:rgba(0,20,10,.85);
+  border:1px solid rgba(0,255,136,.25);
+  border-radius:0;
+  clip-path:polygon(
+    8px 0%, calc(100% - 8px) 0%,
+    100% 8px, 100% calc(100% - 8px),
+    calc(100% - 8px) 100%, 8px 100%,
+    0% calc(100% - 8px), 0% 8px
+  );
+  color:#00ff88;
+  font-family:'Space Mono',monospace;
+  font-size:12px;
+  letter-spacing:1px;
+  position:relative;
+}
+.s4 .btn-inner::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,255,136,.6) 30%,rgba(0,255,136,.6) 70%,transparent);
+}
+.s4 .btn-inner::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(0,255,136,.3) 30%,rgba(0,255,136,.3) 70%,transparent);
+}
+.s4 .btn-lbl{color:#00ff88;text-shadow:0 0 8px rgba(0,255,136,.6);}
+.s4 .btn-arr{color:rgba(0,255,136,.5);}
+.s4 .btn-ico{filter:drop-shadow(0 0 4px rgba(0,255,136,.5));}
+.s4 .btn-preview{margin-bottom:6px;}
+.s4 .btn-preview:hover .btn-inner{
+  background:rgba(0,40,20,.9);
+  border-color:rgba(0,255,136,.6);
+  box-shadow:0 0 14px rgba(0,255,136,.2),inset 0 0 14px rgba(0,255,136,.05);
+  transition:all .2s;
+}
+
+/* number badges */
+.num{font-family:'Orbitron',monospace;font-size:22px;font-weight:900;margin-bottom:2px;}
+.s1-col .num{color:#00ffff;}
+.s2-col .num{background:linear-gradient(135deg,#ff00aa,#00ffff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.s3-col .num{background:linear-gradient(135deg,#ff6600,#ff00aa,#00ffff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.s4-col .num{color:#00ff88;}
+</style>
+</head>
+<body>
+
+<div class="grid">
+
+  <!-- 1. OBSIDIAN -->
+  <div class="card s1-col">
+    <div>
+      <div class="card-label">Style 01</div>
+      <div class="num">OBSIDIAN</div>
+      <div class="card-desc">Razor-thin neon top edge on a floating dark glass panel. Subtle underbelly glow. Premium, weightless.</div>
+    </div>
+    <div class="s1">
+      <div class="btn-preview">
+        <div class="btn-inner"><span class="btn-ico">🌐</span><span class="btn-lbl">My Website</span><span class="btn-arr">›</span></div>
+      </div>
+      <div class="btn-preview">
+        <div class="btn-inner"><span class="btn-ico">📸</span><span class="btn-lbl">Instagram</span><span class="btn-arr">›</span></div>
+      </div>
+      <div class="btn-preview">
+        <div class="btn-inner"><span class="btn-ico">🎵</span><span class="btn-lbl">Music & Beats</span><span class="btn-arr">›</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SLASH -->
+  <div class="card s2-col">
+    <div>
+      <div class="card-label">Style 02</div>
+      <div class="num">SLASH</div>
+      <div class="card-desc">Parallelogram skew with gradient left-edge stroke. Bold diagonal energy. Each button feels kinetic.</div>
+    </div>
+    <div class="s2">
+      <div class="btn-preview">
+        <div class="btn-inner"><div class="btn-content"><span class="btn-ico">🌐</span><span class="btn-lbl">My Website</span><span class="btn-arr">›</span></div></div>
+      </div>
+      <div class="btn-preview">
+        <div class="btn-inner"><div class="btn-content"><span class="btn-ico">📸</span><span class="btn-lbl">Instagram</span><span class="btn-arr">›</span></div></div>
+      </div>
+      <div class="btn-preview">
+        <div class="btn-inner"><div class="btn-content"><span class="btn-ico">🎵</span><span class="btn-lbl">Music & Beats</span><span class="btn-arr">›</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. HAZE -->
+  <div class="card s3-col">
+    <div>
+      <div class="card-label">Style 03</div>
+      <div class="num">HAZE</div>
+      <div class="card-desc">Ambient color bloom radiates from behind each frosted button. The glow IS the button. Dreamy, aura-like.</div>
+    </div>
+    <div class="s3">
+      <div class="btn-preview">
+        <div class="btn-haze-wrap">
+          <div class="btn-haze-bloom"></div>
+          <div class="btn-inner"><span class="btn-ico">🌐</span><span class="btn-lbl">My Website</span><span class="btn-arr">›</span></div>
+        </div>
+      </div>
+      <div class="btn-preview">
+        <div class="btn-haze-wrap">
+          <div class="btn-haze-bloom"></div>
+          <div class="btn-inner"><span class="btn-ico">📸</span><span class="btn-lbl">Instagram</span><span class="btn-arr">›</span></div>
+        </div>
+      </div>
+      <div class="btn-preview">
+        <div class="btn-haze-wrap">
+          <div class="btn-haze-bloom"></div>
+          <div class="btn-inner"><span class="btn-ico">🎵</span><span class="btn-lbl">Music & Beats</span><span class="btn-arr">›</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. CHIP -->
+  <div class="card s4-col">
+    <div>
+      <div class="card-label">Style 04</div>
+      <div class="num">CHIP</div>
+      <div class="card-desc">PCB microchip — octagon clip-path with notched corners, circuit trace lines top & bottom. Terminal data aesthetic.</div>
+    </div>
+    <div class="s4">
+      <div class="btn-preview">
+        <div class="btn-inner"><span class="btn-ico">🌐</span><span class="btn-lbl">My Website</span><span class="btn-arr">›</span></div>
+      </div>
+      <div class="btn-preview">
+        <div class="btn-inner"><span class="btn-ico">📸</span><span class="btn-lbl">Instagram</span><span class="btn-arr">›</span></div>
+      </div>
+      <div class="btn-preview">
+        <div class="btn-inner"><span class="btn-ico">🎵</span><span class="btn-lbl">Music & Beats</span><span class="btn-arr">›</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
