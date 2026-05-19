@@ -782,7 +782,15 @@ html,body{height:100%;overflow:hidden;background:#080810;color:#fff;font-family:
       <div style="font-size:11px;color:rgba(255,255,255,.45);margin-bottom:6px;font-family:'Orbitron',monospace;letter-spacing:.5px;">PAGE URL TO WRITE</div>
       <input id="nfc-url-input" type="url" placeholder="https://your-hosted-page.com"
         style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,100,0,.28);border-radius:8px;color:#fff;padding:10px 12px;font-size:13px;font-family:'Rajdhani',sans-serif;margin-bottom:6px;box-sizing:border-box;">
-      <div style="font-size:10px;color:rgba(255,255,255,.25);margin-bottom:18px;">Export your page, host it (GitHub Pages, Netlify, etc.), then paste the URL here.</div>
+      <a href="https://netlify.com" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:10px;background:rgba(0,173,181,.1);border:1px solid rgba(0,173,181,.3);border-radius:9px;padding:9px 13px;margin-bottom:10px;text-decoration:none;cursor:pointer;">
+        <span style="font-size:18px;">⚡</span>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:#00adb5;font-family:'Orbitron',monospace;letter-spacing:.5px;">HOST FREE ON NETLIFY</div>
+          <div style="font-size:10px;color:rgba(255,255,255,.4);margin-top:1px;">Drag &amp; drop your exported HTML → instant live URL</div>
+        </div>
+        <span style="margin-left:auto;font-size:10px;color:rgba(0,173,181,.6);">→</span>
+      </a>
+      <div style="font-size:10px;color:rgba(255,255,255,.2);margin-bottom:18px;">Export → drag the HTML file to Netlify → paste the URL above.</div>
       <div id="nfc-status" style="font-size:12px;color:#ff6600;min-height:18px;margin-bottom:14px;text-align:center;"></div>
       <div style="display:flex;gap:10px;">
         <button id="nfc-write-btn" onclick="doNFCWrite()" style="flex:1;background:linear-gradient(135deg,#ff6600,#ff00aa);border:none;color:#fff;padding:11px;border-radius:9px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;">WRITE TO TAG</button>
