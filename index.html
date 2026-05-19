@@ -774,6 +774,24 @@ html,body{height:100%;overflow:hidden;background:#080810;color:#fff;font-family:
     </div>
   </div><!-- /builder -->
 
+  <!-- NFC MODAL -->
+  <div id="nfc-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;">
+    <div style="background:#0e0e1a;border:1px solid rgba(255,100,0,.35);border-radius:18px;padding:28px 24px;width:min(380px,92vw);box-shadow:0 0 60px rgba(255,80,0,.18);">
+      <div style="font-family:'Orbitron',monospace;font-size:13px;font-weight:900;color:#ff6600;letter-spacing:2px;margin-bottom:4px;">📡 NFC WRITE</div>
+      <div id="nfc-platform-note" style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:18px;line-height:1.6;"></div>
+      <div style="font-size:11px;color:rgba(255,255,255,.45);margin-bottom:6px;font-family:'Orbitron',monospace;letter-spacing:.5px;">PAGE URL TO WRITE</div>
+      <input id="nfc-url-input" type="url" placeholder="https://your-hosted-page.com"
+        style="width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,100,0,.28);border-radius:8px;color:#fff;padding:10px 12px;font-size:13px;font-family:'Rajdhani',sans-serif;margin-bottom:6px;box-sizing:border-box;">
+      <div style="font-size:10px;color:rgba(255,255,255,.25);margin-bottom:18px;">Export your page, host it (GitHub Pages, Netlify, etc.), then paste the URL here.</div>
+      <div id="nfc-status" style="font-size:12px;color:#ff6600;min-height:18px;margin-bottom:14px;text-align:center;"></div>
+      <div style="display:flex;gap:10px;">
+        <button id="nfc-write-btn" onclick="doNFCWrite()" style="flex:1;background:linear-gradient(135deg,#ff6600,#ff00aa);border:none;color:#fff;padding:11px;border-radius:9px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;">WRITE TO TAG</button>
+        <button id="nfc-copy-btn" onclick="doNFCCopy()" style="display:none;flex:1;background:rgba(255,100,0,.15);border:1px solid rgba(255,100,0,.4);color:#ff6600;padding:11px;border-radius:9px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;">COPY URL</button>
+        <button onclick="closeNFCModal()" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);padding:11px 16px;border-radius:9px;font-size:12px;cursor:pointer;">✕</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PREVIEW -->
   <div id="preview">
     <div id="ptoolbar">
@@ -2185,15 +2203,74 @@ document.querySelectorAll('.lt-a').forEach(a=>{a.addEventListener('click',e=>{co
 // ═══════════════════════════════════════════════════
 //  NFC
 // ═══════════════════════════════════════════════════
-async function writeNFC(){
-  if(!('NDEFReader' in window)){toast('⚠ Web NFC: Android Chrome only');return;}
-  try{
-    const ndef=new NDEFReader();
-    toast('📡 Hold NFC card to device...');
-    await ndef.write({records:[{recordType:'url',data:window.location.href}]});
-    toast('✓ Written to NFC card!');
-  }catch(e){toast('✗ NFC: '+e.message);}
+function writeNFC(){
+  const modal=document.getElementById('nfc-modal');
+  const urlInput=document.getElementById('nfc-url-input');
+  const note=document.getElementById('nfc-platform-note');
+  const writeBtn=document.getElementById('nfc-write-btn');
+  const copyBtn=document.getElementById('nfc-copy-btn');
+  const status=document.getElementById('nfc-status');
+
+  // Pre-fill URL from state if available
+  const saved=state.contact&&state.contact.website?state.contact.website:'';
+  urlInput.value=saved;
+  status.textContent='';
+
+  const hasNFC='NDEFReader' in window;
+  if(hasNFC){
+    note.textContent='Android Chrome detected. Enter your hosted page URL, hold an NFC tag to the back of your device, then tap Write.';
+    writeBtn.style.display='';
+    copyBtn.style.display='none';
+  } else {
+    note.textContent='Web NFC requires Android + Chrome. On this device, copy the URL and use an app like NFC Tools or NFC TagWriter to write it to your tag.';
+    writeBtn.style.display='none';
+    copyBtn.style.display='';
+  }
+
+  modal.style.display='flex';
+  setTimeout(()=>urlInput.focus(),60);
 }
+
+async function doNFCWrite(){
+  const url=document.getElementById('nfc-url-input').value.trim();
+  const status=document.getElementById('nfc-status');
+  if(!url||!url.startsWith('http')){status.textContent='⚠ Enter a valid https:// URL first.';return;}
+  const btn=document.getElementById('nfc-write-btn');
+  try{
+    status.textContent='📡 Scanning for NFC tag — hold tag to back of device...';
+    btn.disabled=true;btn.textContent='WAITING...';
+    const ndef=new NDEFReader();
+    await ndef.write({records:[{recordType:'url',data:url}]});
+    status.style.color='#00ff88';
+    status.textContent='✓ Written! Tap any compatible NFC reader to open your page.';
+    btn.textContent='✓ DONE';
+    setTimeout(()=>{btn.disabled=false;btn.textContent='WRITE TO TAG';status.style.color='#ff6600';},3000);
+  }catch(e){
+    status.textContent='✗ '+e.message;
+    btn.disabled=false;btn.textContent='WRITE TO TAG';
+  }
+}
+
+function doNFCCopy(){
+  const url=document.getElementById('nfc-url-input').value.trim();
+  const status=document.getElementById('nfc-status');
+  if(!url||!url.startsWith('http')){status.textContent='⚠ Enter a valid https:// URL first.';return;}
+  navigator.clipboard.writeText(url).then(()=>{
+    status.style.color='#00ff88';
+    status.textContent='✓ Copied! Paste into NFC Tools → Write → URL record.';
+    setTimeout(()=>{status.style.color='#ff6600';status.textContent='';},4000);
+  }).catch(()=>{
+    status.textContent='Could not copy — select and copy the URL manually.';
+  });
+}
+
+function closeNFCModal(){
+  document.getElementById('nfc-modal').style.display='none';
+}
+// Close on backdrop click
+document.getElementById('nfc-modal').addEventListener('click',function(e){
+  if(e.target===this)closeNFCModal();
+});
 
 // ═══════════════════════════════════════════════════
 //  RESET
