@@ -1,5 +1,19 @@
 # Changelog
 
+## v22.1
+
+### Fixed
+- **Brutal cards had an invisible label** — the style used `--card-bg` (a *translucent* token) as a text colour, so labels resolved to `rgba(255,255,255,0.05)` on every dark palette. Rebuilt as a solid ink card with a hard accent offset shadow.
+- **Stamp cards were effectively invisible** — a perforation mask over a 5%-opacity background. Now printed on solid stock with real ink.
+- **Warrant** still carried the global corner-feather mask underneath its clip-path, fighting itself. Mask cleared.
+- Long labels clipped inside Grid and Tiles layouts (`INSTAGR…`) — flex children lacked `min-width:0`.
+
+### Changed
+- **Cut the notched-corner look back to one style.** Sigil, Warrant and Circuit were all octagon/hex `clip-path` cards; they now use normal radii with etched rings, gold rims and square terminals. Chip keeps the notch as the single PCB style; Slash/Tensor stay parallelograms and Tape stays a torn strip.
+- **Six new base palettes** — Sand, Forest, Oxblood, Steel, Cream, Ink — and the flat grounds (Cyberpunk, Terminal, Dark, Luxury) now have lit radial depth instead of one solid fill.
+- **Reworked three weak presets**: Streamer (razor-edge Obsidian panels on a grid), Tattoo Artist (blackletter on cream with hard-ink Brutal cards), Streetwear (volt Wire drop-page grid). Landscaping, Auto/Detail, Gallery, Wedding and Barber moved onto the new palettes.
+- `tools/build-gallery.py` regenerates the style gallery from index.html.
+
 ## v22
 
 ### Fixed

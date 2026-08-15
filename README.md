@@ -1,6 +1,6 @@
 # HyperL ⚡
 
-> A premium link-in-bio page builder with 26 ready-made looks, 43 card styles, 5 link layouts, audio reactivity, background media, and NFC export — all in a single HTML file.
+> A premium link-in-bio page builder with 26 ready-made looks, 43 card styles, 20 base palettes, 5 link layouts, audio reactivity, background media, and NFC export — all in a single HTML file.
 
 ![Version](https://img.shields.io/badge/version-v22-blueviolet?style=flat-square)
 ![Built with](https://img.shields.io/badge/built%20with-vanilla%20HTML%2FCSS%2FJS-00ffff?style=flat-square)
@@ -29,6 +29,12 @@
 | **Premium** | Deep platinum radial | Plaque (brushed metal) |
 | **Hi-Fi** | Amber on deck black | Meter (live VU bar) |
 | **Construction** | Caution stripes on tar | Hazard (stripe edge) |
+| **Sand** | Warm clay, ruled tooth | Soft |
+| **Forest** | Deep pine, lit from above | Soft |
+| **Oxblood** | Burgundy glow | Velvet |
+| **Steel** | Brushed industrial grey | Wire |
+| **Cream** | Editorial off-white, dot grid | Ghost |
+| **Ink** | Navy + gold, fine rule | Warrant |
 
 ### 🎯 Ready-Made Looks (26)
 One click sets palette, cards, layout, fonts, motion and FX — then tune anything. Built around the jobs people actually make these for:
