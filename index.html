@@ -605,6 +605,83 @@ html,body{height:100%;overflow:hidden;background:#080810;color:#fff;font-family:
 .cs-wire .lt-inner::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--lc,var(--accent)) 7px,transparent 7px) 0 0/100% 1px no-repeat,linear-gradient(-90deg,var(--lc,var(--accent)) 7px,transparent 7px) 100% 100%/100% 1px no-repeat;}
 .cs-wire .lt-inner:hover{background:color-mix(in srgb,var(--lc,var(--accent)) 9%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--lc,var(--accent)) 20%,transparent);}
 
+/* ── 8 TRADE CARD STYLES — built for real businesses, not moodboards ── */
+
+/* RECEIPT — thermal paper, perforated tear edge, monospace totals */
+.cs-receipt .lt-a{background:transparent!important;}
+.cs-receipt .lt-inner{-webkit-mask:none!important;mask:none!important;border-radius:0;background:#fbfaf5;color:#1c1a17;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.02em;text-transform:uppercase;border:none;box-shadow:0 1px 4px rgba(0,0,0,.18);}
+.cs-receipt .lt-inner::before{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;background:radial-gradient(circle at 3px 4px,transparent 2.6px,#fbfaf5 2.7px) 0 0/6px 4px repeat-x;pointer-events:none;}
+.cs-receipt .lt-lbl{color:#1c1a17;}
+.cs-receipt .lt-arr{color:rgba(28,26,23,.4);}
+.cs-receipt .lt-inner:hover{background:#fff;box-shadow:0 3px 10px rgba(0,0,0,.26);transform:translateY(-1px);}
+
+/* MENU — restaurant listing with a real dotted leader to the right edge */
+.cs-menu .lt-inner{-webkit-mask:none!important;mask:none!important;background:transparent;border:none;border-radius:0;color:var(--text);padding:11px 2px;gap:0;}
+.cs-menu .lt-lbl{flex:0 1 auto;font-size:15px;font-weight:500;letter-spacing:.02em;}
+.cs-menu .lt-ico{margin-right:9px;}
+.cs-menu .lt-arr{flex:1;text-align:right;border-bottom:1px dotted currentColor;opacity:.45;margin:0 0 5px 10px;font-size:12px;}
+.cs-menu .lt-inner:hover{color:var(--accent);}
+
+/* BADGE — credential card with lanyard slot and colored header band */
+.cs-badge .lt-inner{-webkit-mask:none!important;mask:none!important;border-radius:8px;background:var(--card-bg);border:1px solid var(--card-border);color:var(--card-text);padding-top:20px;box-shadow:0 4px 14px rgba(0,0,0,.3);}
+.cs-badge .lt-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:9px;background:var(--lc,var(--accent));pointer-events:none;}
+.cs-badge .lt-inner::after{content:'';position:absolute;top:2px;left:50%;transform:translateX(-50%);width:34px;height:4px;border-radius:3px;background:rgba(0,0,0,.45);pointer-events:none;}
+.cs-badge .lt-inner:hover{border-color:var(--lc,var(--accent));transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.42);}
+
+/* MARQUEE — theater bulb border, warm filament glow */
+.cs-marquee .lt-inner{-webkit-mask:none!important;mask:none!important;border-radius:6px;background:#15100a;border:2px solid rgba(255,196,92,.35);color:#ffd88a;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:16px 22px;text-shadow:0 0 10px rgba(255,190,80,.55);}
+.cs-marquee .lt-inner::before{content:'';position:absolute;inset:5px;border-radius:3px;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,205,110,.95) 1.5px,transparent 1.8px) 0 0/13px 13px repeat-x,
+             radial-gradient(circle,rgba(255,205,110,.95) 1.5px,transparent 1.8px) 0 100%/13px 13px repeat-x;
+  animation:marqueeBulbs 1.6s steps(2) infinite;}
+@keyframes marqueeBulbs{0%,100%{opacity:1;}50%{opacity:.55;}}
+.cs-marquee .lt-lbl{color:#ffd88a;}
+.cs-marquee .lt-arr{color:rgba(255,216,138,.45);}
+.cs-marquee .lt-inner:hover{border-color:rgba(255,205,110,.75);box-shadow:0 0 26px rgba(255,180,60,.3),inset 0 0 24px rgba(255,180,60,.1);}
+
+/* POLAROID — instant-film frame, thick bottom chin, faint sheen */
+.cs-polaroid .lt-a{background:transparent!important;}
+.cs-polaroid .lt-inner{-webkit-mask:none!important;mask:none!important;border-radius:2px;background:#fdfdfa;color:#20201d;border:none;padding:12px 12px 22px;box-shadow:0 3px 10px rgba(0,0,0,.3),0 12px 26px -10px rgba(0,0,0,.45);}
+.cs-polaroid .lt-inner::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.5),transparent 42%);pointer-events:none;}
+.cs-polaroid .lt-lbl{color:#20201d;font-weight:600;}
+.cs-polaroid .lt-arr{color:rgba(32,32,29,.35);}
+.cs-polaroid .lt-thumb{border-radius:1px;}
+.cs-polaroid .lt-inner:hover{transform:translateY(-3px) rotate(-.6deg);box-shadow:0 6px 16px rgba(0,0,0,.35),0 18px 36px -12px rgba(0,0,0,.5);}
+
+/* STAMP — perforated postage edge via a repeating dot mask */
+.cs-stamp .lt-a{background:transparent!important;}
+.cs-stamp .lt-inner{border-radius:0;background:var(--card-bg);border:none;color:var(--card-text);padding:15px 18px;
+  -webkit-mask:radial-gradient(circle at 4px 4px,transparent 3px,#000 3.2px) -4px -4px/8px 8px!important;
+  mask:radial-gradient(circle at 4px 4px,transparent 3px,#000 3.2px) -4px -4px/8px 8px!important;}
+.cs-stamp .lt-inner::before{content:'';position:absolute;inset:7px;border:1px solid color-mix(in srgb,var(--lc,var(--accent)) 42%,transparent);pointer-events:none;}
+.cs-stamp .lt-inner:hover{background:color-mix(in srgb,var(--lc,var(--accent)) 18%,var(--card-bg));}
+
+/* DENIM — woven workwear label, contrast topstitch */
+.cs-denim .lt-inner{-webkit-mask:none!important;mask:none!important;border-radius:3px;background-color:#2b3a52;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.045) 0,rgba(255,255,255,.045) 1px,transparent 1px,transparent 3px),repeating-linear-gradient(-45deg,rgba(0,0,0,.13) 0,rgba(0,0,0,.13) 1px,transparent 1px,transparent 3px);color:#f0e6d2;letter-spacing:.12em;text-transform:uppercase;font-weight:700;box-shadow:0 3px 10px rgba(0,0,0,.45);}
+.cs-denim .lt-inner::before{content:'';position:absolute;inset:4px;border:1px dashed rgba(240,214,150,.55);border-radius:2px;pointer-events:none;}
+.cs-denim .lt-lbl{color:#f0e6d2;}
+.cs-denim .lt-arr{color:rgba(240,230,210,.4);}
+.cs-denim .lt-inner:hover{background-color:#34455f;box-shadow:0 5px 16px rgba(0,0,0,.55);}
+
+/* CHALK — slate board, dusty handwritten fill */
+.cs-chalk .lt-inner{-webkit-mask:none!important;mask:none!important;border-radius:3px;background:#26302c;color:#f2efe4;border:1px solid rgba(242,239,228,.16);letter-spacing:.04em;text-shadow:0 0 2px rgba(242,239,228,.45);}
+.cs-chalk .lt-inner::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23c)' opacity='0.35'/%3E%3C/svg%3E");mix-blend-mode:overlay;}
+.cs-chalk .lt-inner::after{content:'';position:absolute;left:12px;right:12px;bottom:6px;height:1px;background:rgba(242,239,228,.28);pointer-events:none;}
+.cs-chalk .lt-lbl{color:#f2efe4;}
+.cs-chalk .lt-arr{color:rgba(242,239,228,.4);}
+.cs-chalk .lt-inner:hover{background:#2f3b36;border-color:rgba(242,239,228,.34);}
+
+/* ── PRESET PICKER (builder) ── */
+.pset-cat{font-family:'Orbitron',monospace;font-size:8px;letter-spacing:1.5px;color:rgba(255,255,255,.3);text-transform:uppercase;margin:12px 0 5px;}
+.pset-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;}
+.pset{position:relative;padding:8px 9px;border-radius:8px;cursor:pointer;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.03);transition:all .16s;overflow:hidden;}
+.pset:hover{border-color:var(--accent);background:rgba(255,255,255,.07);transform:translateY(-1px);}
+.pset.on{border-color:var(--accent);background:rgba(0,255,255,.1);}
+.pset-sw{display:flex;gap:3px;margin-bottom:5px;}
+.pset-sw i{width:12px;height:12px;border-radius:3px;display:block;}
+.pset-n{font-size:11px;font-weight:600;color:rgba(255,255,255,.82);font-family:'Rajdhani',sans-serif;line-height:1.2;}
+.pset-d{font-size:9px;color:rgba(255,255,255,.35);margin-top:1px;line-height:1.3;}
+
 /* ── SURFACE FX — every knob is a CSS var driven by sliders ──
    --sfx-pulse is written by the audio reactor (bass 0-1) so dither/pixel
    overlays literally breathe with the music. All layers pointer-events:none. */
@@ -704,7 +781,14 @@ html,body{height:100%;overflow:hidden;background:#080810;color:#fff;font-family:
 
       <!-- THEME -->
       <div class="bpane" id="pane-theme">
-        <div class="stitle">Preset Theme</div>
+        <div class="stitle">Ready-Made Looks</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.35);margin-bottom:4px;line-height:1.6;">
+          One click sets palette, cards, layout, fonts, motion and FX. Tune anything after.
+        </div>
+        <div id="preset-list"></div>
+
+        <hr class="divider">
+        <div class="stitle">Base Palette</div>
         <div class="opts c3" id="theme-presets"></div>
 
         <hr class="divider">
@@ -1075,7 +1159,8 @@ const THEMES=[
 const ACCENTS=['#00ffff','#ff00ff','#00ff88','#ff6600','#ffff00','#ff0044','#8844ff','#44ffaa','#ffd700','#ff71ce','#01cdfe','#ffffff'];
 const GRIDS=['#0066cc','#00aa44','#cc0066','#6600cc','#cc6600','#cc0000','#4499ff'];
 const CARD_STYLES=[{id:'glass',n:'Glass'},{id:'pill',n:'Pill'},{id:'neon',n:'Neon'},{id:'minimal',n:'Minimal'},{id:'holo',n:'Holo'},{id:'retro',n:'Retro'},{id:'brutal',n:'Brutal'},{id:'paper',n:'Paper'},{id:'liquid',n:'Liquid'},{id:'obsidian',n:'Obsidian'},{id:'slash',n:'Slash'},{id:'haze',n:'Haze'},{id:'chip',n:'Chip'},{id:'circuit',n:'Circuit'},{id:'warrant',n:'Warrant'},{id:'carbon',n:'Carbon'},{id:'velvet',n:'Velvet'},{id:'tensor',n:'Tensor'},{id:'sigil',n:'Sigil'},{id:'stencil',n:'Stencil'},{id:'frost',n:'Frost'},{id:'ticker',n:'Ticker'},{id:'ingot',n:'Ingot'},{id:'warp',n:'Warp'},{id:'cryo',n:'Cryo'},{id:'clean',n:'Clean'},{id:'plaque',n:'Plaque'},{id:'meter',n:'Meter'},{id:'hazard',n:'Hazard'},
-{id:'ghost',n:'Ghost'},{id:'soft',n:'Soft'},{id:'elevated',n:'Elevated'},{id:'tape',n:'Tape'},{id:'mesh',n:'Mesh'},{id:'wire',n:'Wire'}];
+{id:'ghost',n:'Ghost'},{id:'soft',n:'Soft'},{id:'elevated',n:'Elevated'},{id:'tape',n:'Tape'},{id:'mesh',n:'Mesh'},{id:'wire',n:'Wire'},
+{id:'receipt',n:'Receipt'},{id:'menu',n:'Menu'},{id:'badge',n:'Badge'},{id:'marquee',n:'Marquee'},{id:'polaroid',n:'Polaroid'},{id:'stamp',n:'Stamp'},{id:'denim',n:'Denim'},{id:'chalk',n:'Chalk'}];
 const LAYOUTS=[{id:'list',n:'List'},{id:'grid',n:'Grid'},{id:'compact',n:'Compact'},{id:'tiles',n:'Tiles'},{id:'feature',n:'Feature'}];
 const CORNER_OPTS=[{id:'none',n:'None'},{id:'dollar',n:'Dollar'},{id:'royal',n:'Royal'},{id:'blueprint',n:'Blueprint'}];
 const BORDER_OPTS=[{id:'none',n:'None'},{id:'dotted',n:'Dotted'},{id:'solid',n:'Solid'},{id:'neon',n:'Neon'}];
@@ -1206,6 +1291,78 @@ let state={
   },
   logos:[],
 };
+// ── PRESETS: complete one-click looks, aimed at the jobs people actually
+//    build these for. Each is a full config; applyPreset() writes all of it.
+//    base = which THEME supplies the palette; everything else overrides.
+const PRESETS=[
+ // ── TRADES & SERVICE ──
+ {id:'contractor',n:'Contractor',d:'Job-site yellow',cat:'Trades',base:'construction',card:'hazard',lay:'list',f:'Black Han Sans',bf:'Rajdhani',ac:'#ffcc00',cor:'none',br:4,ent:'slide',hov:'lift',fx:'blocky',sf:{grain:.18}},
+ {id:'autodetail',n:'Auto / Detail',d:'Carbon + candy red',cat:'Trades',base:'dark',card:'carbon',lay:'list',f:'Russo One',bf:'Rajdhani',ac:'#e0362a',cor:'none',br:6,ent:'zoom',hov:'lift',fx:'offset',sf:{}},
+ {id:'cleaning',n:'Cleaning Co',d:'Fresh, plain, trusted',cat:'Trades',base:'standard',card:'clean',lay:'list',f:'Comfortaa',bf:'Rajdhani',ac:'#2e9e6b',cor:'none',br:12,ent:'fadeUp',hov:'lift',fx:'glow',sf:{}},
+ {id:'landscape',n:'Landscaping',d:'Field green, soft',cat:'Trades',base:'standard',card:'soft',lay:'grid',f:'Righteous',bf:'Rajdhani',ac:'#4a7c3f',cor:'none',br:14,ent:'fadeUp',hov:'lift',fx:'glow',sf:{}},
+
+ // ── FOOD & DRINK ──
+ {id:'foodtruck',n:'Food Truck',d:'Spray stencil on kraft',cat:'Food',base:'paper',card:'stencil',lay:'list',f:'Bungee',bf:'Special Elite',ac:'#c9482b',cor:'none',br:0,ent:'staticDissolve',hov:'lift',fx:'blocky',sf:{grain:.3}},
+ {id:'cafe',n:'Coffee Shop',d:'Chalkboard board',cat:'Food',base:'dark',card:'chalk',lay:'list',f:'Permanent Marker',bf:'Special Elite',ac:'#e8dcc0',cor:'none',br:3,ent:'fade',hov:'lift',fx:'offset',sf:{grain:.22}},
+ {id:'restaurant',n:'Restaurant',d:'Menu leaders, serif',cat:'Food',base:'luxury',card:'menu',lay:'list',f:'Cinzel',bf:'Rajdhani',ac:'#c9a227',cor:'royal',br:0,ent:'fade',hov:'none',fx:'glow',sf:{}},
+ {id:'bar',n:'Bar / Venue',d:'Marquee bulbs',cat:'Food',base:'dark',card:'marquee',lay:'list',f:'Bebas Neue',bf:'Rajdhani',ac:'#ffb45a',cor:'none',br:6,ent:'zoom',hov:'glow',fx:'glow',sf:{grain:.15}},
+
+ // ── BEAUTY & BODY ──
+ {id:'barber',n:'Barber Shop',d:'Denim label, workwear',cat:'Beauty',base:'dark',card:'denim',lay:'list',f:'Bebas Neue',bf:'Rajdhani',ac:'#c8a45c',cor:'none',br:3,ent:'slide',hov:'lift',fx:'blocky',sf:{}},
+ {id:'salon',n:'Salon / Spa',d:'Soft blush, airy',cat:'Beauty',base:'premium',card:'soft',lay:'grid',f:'Playfair Display',bf:'Comfortaa',ac:'#d9a5a0',cor:'none',br:20,ent:'fade',hov:'lift',fx:'glow',sf:{veil:1}},
+ {id:'tattoo',n:'Tattoo Artist',d:'Flash-sheet stamp',cat:'Beauty',base:'dark',card:'stamp',lay:'list',f:'UnifrakturMaguntia',bf:'Special Elite',ac:'#d9483b',cor:'none',br:0,ent:'staticDissolve',hov:'scale',fx:'offset',sf:{grain:.35}},
+ {id:'trainer',n:'Personal Trainer',d:'Gym deck, amber VU',cat:'Beauty',base:'hifi',card:'meter',lay:'compact',f:'Russo One',bf:'Space Mono',ac:'#ffb300',cor:'none',br:6,ent:'slide',hov:'scale',fx:'crt',sf:{}},
+
+ // ── CREATIVE ──
+ {id:'photog',n:'Photographer',d:'Polaroid grid',cat:'Creative',base:'premium',card:'polaroid',lay:'grid',f:'Playfair Display',bf:'Rajdhani',ac:'#e8e8f0',cor:'none',br:2,ent:'fadeUp',hov:'lift',fx:'glow',sf:{grain:.2}},
+ {id:'dj',n:'DJ / Producer',d:'Warp drive, hot pink',cat:'Creative',base:'cyberpunk',card:'warp',lay:'list',f:'Orbitron',bf:'Rajdhani',ac:'#ff2d9b',cor:'none',br:8,ent:'glitchIn',hov:'glow',fx:'chroma',sf:{dither:.25,breathe:.4}},
+ {id:'podcast',n:'Podcast',d:'Studio meter strip',cat:'Creative',base:'hifi',card:'meter',lay:'list',f:'Russo One',bf:'Space Mono',ac:'#ffb300',cor:'none',br:6,ent:'fadeUp',hov:'lift',fx:'crt',sf:{}},
+ {id:'gallery',n:'Artist / Gallery',d:'Museum wall, quiet',cat:'Creative',base:'standard',card:'ghost',lay:'feature',f:'Playfair Display',bf:'Rajdhani',ac:'#1a1a1a',cor:'none',br:0,ent:'fade',hov:'none',fx:'glow',sf:{}},
+ {id:'streamer',n:'Streamer',d:'Neon tiles, loud',cat:'Creative',base:'holo',card:'sigil',lay:'tiles',f:'Orbitron',bf:'Rajdhani',ac:'#a855f7',cor:'none',br:8,ent:'zoom',hov:'scale',fx:'hologram',sf:{breathe:.5,pixel:.15}},
+
+ // ── PROFESSIONAL ──
+ {id:'realtor',n:'Real Estate',d:'Navy, elevated cards',cat:'Pro',base:'standard',card:'elevated',lay:'list',f:'Russo One',bf:'Rajdhani',ac:'#1b3a6b',cor:'none',br:10,ent:'fadeUp',hov:'lift',fx:'offset',sf:{}},
+ {id:'consultant',n:'Consultant',d:'Résumé-plain, compact',cat:'Pro',base:'standard',card:'clean',lay:'compact',f:'Rajdhani',bf:'Rajdhani',ac:'#16181d',cor:'none',br:8,ent:'fadeUp',hov:'lift',fx:'offset',sf:{}},
+ {id:'engineer',n:'Engineer / Dev',d:'Schematic wireframe',cat:'Pro',base:'blueprint',card:'wire',lay:'compact',f:'Space Mono',bf:'Space Mono',ac:'#4499ff',cor:'blueprint',br:0,ent:'beamScan',hov:'slide',fx:'wire',sf:{}},
+ {id:'staff',n:'Staff / Event ID',d:'Credential badge',cat:'Pro',base:'dark',card:'badge',lay:'grid',f:'Bebas Neue',bf:'Rajdhani',ac:'#e5484d',cor:'none',br:8,ent:'slide',hov:'lift',fx:'blocky',sf:{}},
+
+ // ── LIFE & RETAIL ──
+ {id:'wedding',n:'Wedding',d:'Ivory, feature link',cat:'Life',base:'paper',card:'soft',lay:'feature',f:'Playfair Display',bf:'Comfortaa',ac:'#b08d57',cor:'royal',br:20,ent:'fade',hov:'lift',fx:'glow',sf:{grain:.14}},
+ {id:'church',n:'Church / Nonprofit',d:'Warm, welcoming',cat:'Life',base:'arctic',card:'soft',lay:'list',f:'Comfortaa',bf:'Rajdhani',ac:'#3a6ea5',cor:'none',br:18,ent:'fadeUp',hov:'lift',fx:'glow',sf:{}},
+ {id:'boutique',n:'Boutique',d:'Gradient mesh, luxe',cat:'Life',base:'premium',card:'mesh',lay:'grid',f:'Playfair Display',bf:'Rajdhani',ac:'#c9a0dc',cor:'none',br:16,ent:'fade',hov:'lift',fx:'glow',sf:{veil:1.5}},
+ {id:'streetwear',n:'Streetwear',d:'Brutalist drop tiles',cat:'Life',base:'dark',card:'brutal',lay:'tiles',f:'Bebas Neue',bf:'Rajdhani',ac:'#00ff88',cor:'none',br:0,ent:'slide',hov:'none',fx:'blocky',sf:{dither:.3}},
+ {id:'market',n:'Shop / Market',d:'Thermal receipt',cat:'Life',base:'standard',card:'receipt',lay:'list',f:'Space Mono',bf:'Space Mono',ac:'#1c1a17',cor:'none',br:0,ent:'fadeUp',hov:'lift',fx:'offset',sf:{}},
+];
+
+function applyPreset(id){
+  const p=PRESETS.find(x=>x.id===id);
+  if(!p)return;
+  pickTheme(p.base);              // palette first — it resets card/font/fx/anim
+  const th=state.theme,an=state.anim;
+  th.cardStyle=p.card; th.layout=p.lay; th.font=p.f; th.bodyFont=p.bf;
+  th.accentColor=p.ac; th.cornerStyle=p.cor; th.borderRadius=p.br;
+  an.entranceAnim=p.ent; an.cardHover=p.hov;
+  state.fx.wordEffect=p.fx;
+  state.fx.surface={...SURFACE_DEFAULTS,...(p.sf||{})};
+  state.links.forEach(l=>{l.color=p.ac;});
+  state.preset=id;
+  save();buildAllOpts();syncSurfaceUI();renderPresets();renderLinks();render();
+  toast('✓ '+p.n);
+}
+function renderPresets(){
+  const el=document.getElementById('preset-list');
+  if(!el)return;
+  let html='',cat='';
+  PRESETS.forEach(p=>{
+    if(p.cat!==cat){ if(cat)html+='</div>'; html+=`<div class="pset-cat">${p.cat}</div><div class="pset-grid">`; cat=p.cat; }
+    const base=THEMES.find(t=>t.id===p.base)||THEMES[0];
+    html+=`<div class="pset ${state.preset===p.id?'on':''}" onclick="applyPreset('${p.id}')">
+      <div class="pset-sw"><i style="background:${base.bgColor}"></i><i style="background:${p.ac}"></i><i style="background:${base.cardBorder}"></i></div>
+      <div class="pset-n">${p.n}</div><div class="pset-d">${p.d}</div></div>`;
+  });
+  el.innerHTML=html+'</div>';
+}
+
 const SURFACE_DEFAULTS={dither:0,ditherSize:3,grain:0,pixel:0,pixelSize:8,breathe:0,breatheSpeed:5,veil:0,bgBlur:0,bgDim:0,chroma:0};
 
 // Quick-add link presets — what people actually put on an NFC hub
@@ -1849,7 +2006,7 @@ function audioReactFX(data,accent){
   // GLOW text — soft bloom, max 14px. On light-metal/paper cards the accent
   // fill would vanish into the surface — keep engraved color, glow only.
   page.querySelectorAll('.fx-glow').forEach(el=>{
-    const onLight=el.closest('.cs-plaque,.cs-clean,.cs-ingot,.cs-stencil,.cs-pill');
+    const onLight=el.closest('.cs-plaque,.cs-clean,.cs-ingot,.cs-stencil,.cs-pill,.cs-polaroid,.cs-receipt,.cs-tape,.cs-paper');
     el.style.color=onLight?'':accent;
     el.style.textShadow=`0 0 ${4+b*10}px ${accent}, 0 0 ${8+b*6}px ${a50}`;
   });
@@ -2625,6 +2782,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   renderLinks();
   renderLogos();
   renderPresetChips();
+  renderPresets();
   syncSurfaceUI();
   render();
   syncBgUI();

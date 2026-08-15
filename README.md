@@ -1,6 +1,6 @@
 # HyperL ⚡
 
-> A premium link-in-bio page builder with 14 visual themes, 35 card styles, 5 link layouts, audio reactivity, background media, and NFC export — all in a single HTML file.
+> A premium link-in-bio page builder with 26 ready-made looks, 43 card styles, 5 link layouts, audio reactivity, background media, and NFC export — all in a single HTML file.
 
 ![Version](https://img.shields.io/badge/version-v22-blueviolet?style=flat-square)
 ![Built with](https://img.shields.io/badge/built%20with-vanilla%20HTML%2FCSS%2FJS-00ffff?style=flat-square)
@@ -30,8 +30,20 @@
 | **Hi-Fi** | Amber on deck black | Meter (live VU bar) |
 | **Construction** | Caution stripes on tar | Hazard (stripe edge) |
 
-### 🃏 Card Styles (35 total)
-Glass · Pill · Neon · Minimal · Holo · Retro · Brutal · Paper · Liquid · Obsidian · Slash · Haze · Chip · Circuit · Warrant · Carbon · Velvet · Tensor · Sigil · Stencil · Frost · Ticker · Ingot · Warp · Cryo · Clean · Plaque · Meter · Hazard · Ghost · Soft · Elevated · Tape · Mesh · Wire
+### 🎯 Ready-Made Looks (26)
+One click sets palette, cards, layout, fonts, motion and FX — then tune anything. Built around the jobs people actually make these for:
+
+| Category | Looks |
+|---|---|
+| Trades | Contractor · Auto/Detail · Cleaning Co · Landscaping |
+| Food | Food Truck · Coffee Shop · Restaurant · Bar/Venue |
+| Beauty | Barber Shop · Salon/Spa · Tattoo Artist · Personal Trainer |
+| Creative | Photographer · DJ/Producer · Podcast · Artist/Gallery · Streamer |
+| Pro | Real Estate · Consultant · Engineer/Dev · Staff/Event ID |
+| Life | Wedding · Church/Nonprofit · Boutique · Streetwear · Shop/Market |
+
+### 🃏 Card Styles (43 total)
+Glass · Pill · Neon · Minimal · Holo · Retro · Brutal · Paper · Liquid · Obsidian · Slash · Haze · Chip · Circuit · Warrant · Carbon · Velvet · Tensor · Sigil · Stencil · Frost · Ticker · Ingot · Warp · Cryo · Clean · Plaque · Meter · Hazard · Ghost · Soft · Elevated · Tape · Mesh · Wire · Receipt · Menu · Badge · Marquee · Polaroid · Stamp · Denim · Chalk
 
 ### 📐 Link Layouts
 List · Grid (2-col) · Compact · Tiles (3-col icon grid) · Feature (hero first link)

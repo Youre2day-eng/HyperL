@@ -1,6 +1,6 @@
 # HyperL Card Style Reference
 
-35 card styles. Styles using `clip-path` include `mask:none!important` to override the global webkit-mask.
+43 card styles. Styles using `clip-path` include `mask:none!important` to override the global webkit-mask.
 
 | ID | Name | Shape | Key Visual |
 |----|------|-------|------------|
@@ -39,13 +39,21 @@
 | `tape` | Tape | Torn strip | Washi tape, alternating rotation per row |
 | `mesh` | Mesh | Rounded | Multi-point gradient mesh, editorial premium |
 | `wire` | Wire | Square | Technical wireframe, corner registration ticks |
+| `receipt` | Receipt | Flat + perforated | Thermal paper, tear edge, monospace |
+| `menu` | Menu | Flat | Restaurant listing with dotted leader |
+| `badge` | Badge | Rounded 8px | Credential card, lanyard slot, header band |
+| `marquee` | Marquee | Rounded 6px | Theater bulb border, warm filament glow |
+| `polaroid` | Polaroid | Square 2px | Instant-film frame, thick chin, tilts on hover |
+| `stamp` | Stamp | Perforated | Postage edge via repeating dot mask |
+| `denim` | Denim | Rounded 3px | Woven workwear label, contrast topstitch |
+| `chalk` | Chalk | Rounded 3px | Slate board, dusty texture |
 
 ## Fidelity bands
 
 | Band | Styles |
 |------|--------|
-| Quiet | minimal, ghost, soft, clean |
+| Quiet | minimal, ghost, soft, clean, menu |
 | Standard | glass, pill, elevated, paper |
-| Craft | stencil, tape, warrant, retro, brutal |
-| Technical | circuit, chip, tensor, wire, meter, ticker |
-| Rich | ingot, plaque, velvet, mesh, sigil, frost, cryo |
+| Craft | stencil, tape, warrant, retro, brutal, chalk, denim, receipt, polaroid, stamp |
+| Technical | circuit, chip, tensor, wire, meter, ticker, badge |
+| Rich | ingot, plaque, velvet, mesh, sigil, frost, cryo, marquee |

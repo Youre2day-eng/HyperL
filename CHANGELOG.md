@@ -10,6 +10,8 @@
 - LinkedIn was missing from the exported contact card; `@` prefixes double-printed when users typed their own.
 
 ### Added
+- **26 ready-made looks** — full one-click configs (palette, cards, layout, fonts, motion, FX, surface) grouped by trade: Contractor, Food Truck, Coffee Shop, Barber, Tattoo, Photographer, DJ, Real Estate, Wedding, Streetwear and more. Everything stays editable after applying.
+- 8 trade card styles: Receipt, Menu (dotted leader), Badge, Marquee, Polaroid, Stamp, Denim, Chalk.
 - 4 themes: Standard, Premium, Hi-Fi, Construction.
 - 10 card styles: Clean, Plaque, Meter (live VU bar), Hazard, Ghost, Soft, Elevated, Tape, Mesh, Wire — documented in fidelity bands.
 - 5 link layouts: List, Grid, Compact, Tiles, Feature.
