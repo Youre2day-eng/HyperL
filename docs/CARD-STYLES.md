@@ -1,6 +1,6 @@
 # HyperL Card Style Reference
 
-25 card styles. Styles using `clip-path` include `mask:none!important` to override the global webkit-mask.
+35 card styles. Styles using `clip-path` include `mask:none!important` to override the global webkit-mask.
 
 | ID | Name | Shape | Key Visual |
 |----|------|-------|------------|
@@ -29,3 +29,23 @@
 | `ingot` | Ingot | Nearly square | Hammered gold bar, 3D press depth |
 | `warp` | Warp | Rounded | Chromatic aberration border |
 | `cryo` | Cryo | Rounded | Deep blue radial, ice crystal |
+| `clean` | Clean | Rounded | Standard pro card, hairline border, quiet shadow |
+| `plaque` | Plaque | Rounded 6px | Brushed platinum plate, engraved text, sheen sweep |
+| `meter` | Meter | Rounded 6px | Hi-fi deck strip with live VU bar (audio reactive) |
+| `hazard` | Hazard | Square | Construction plate, caution-stripe top edge |
+| `ghost` | Ghost | Rounded | Outline only, no fill — quietest option |
+| `soft` | Soft | Extra rounded | Soft tinted fill, no border, friendly |
+| `elevated` | Elevated | Rounded | Real shadow depth, standard product card |
+| `tape` | Tape | Torn strip | Washi tape, alternating rotation per row |
+| `mesh` | Mesh | Rounded | Multi-point gradient mesh, editorial premium |
+| `wire` | Wire | Square | Technical wireframe, corner registration ticks |
+
+## Fidelity bands
+
+| Band | Styles |
+|------|--------|
+| Quiet | minimal, ghost, soft, clean |
+| Standard | glass, pill, elevated, paper |
+| Craft | stencil, tape, warrant, retro, brutal |
+| Technical | circuit, chip, tensor, wire, meter, ticker |
+| Rich | ingot, plaque, velvet, mesh, sigil, frost, cryo |

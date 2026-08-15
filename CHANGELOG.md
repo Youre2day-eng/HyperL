@@ -1,5 +1,24 @@
 # Changelog
 
+## v22
+
+### Fixed
+- **Export was completely broken** — `buildExportHTML` referenced an undefined `T`, throwing a ReferenceError on every export. Rebuilt on a single shared engine: preview and export now use the same `#page-css` stylesheet, the same `buildPageHTML()`, the same `varsMap()` tokens and the same `audioReactFX` reactor (embedded via `.toString()`). New card styles reach the export automatically.
+- `THEME_FX` and `THEME_HOVER` mapped themes to effect ids that don't exist (`neon-sign`, `shatter`, `magnetic-pull`...), so picking a theme silently disabled its word effect and card hover. Remapped to real ids.
+- Glow word-FX painted accent-colored text onto light metal/paper cards, making labels vanish. Now keeps the engraved color and applies glow only.
+- Export pulled the font `<link>` from the preconnect tag, shipping a stylesheet URL with no families.
+- LinkedIn was missing from the exported contact card; `@` prefixes double-printed when users typed their own.
+
+### Added
+- 4 themes: Standard, Premium, Hi-Fi, Construction.
+- 10 card styles: Clean, Plaque, Meter (live VU bar), Hazard, Ghost, Soft, Elevated, Tape, Mesh, Wire — documented in fidelity bands.
+- 5 link layouts: List, Grid, Compact, Tiles, Feature.
+- Surface FX: 11 slider knobs (dither, grain, pixel grid, breathe, veil, bg blur/dim, chroma) driven by CSS vars, bass-reactive, carried into exports.
+- Per-link image upload — thumbnail overrides the emoji icon.
+- Quick Add chips for 14 common destinations.
+- NFC: vCard-to-tag write from the builder, and a self-writer built into every export (`?nfc` on Android Chrome — no app).
+- Export now emits description/OG/theme-color meta tags.
+
 All notable changes to HyperL are documented here.
 
 ---

@@ -1,0 +1,48 @@
+# Dependencies / build output
+node_modules/
+dist/
+build/
+out/
+.vite/
+.next/
+target/
+src-tauri/target/
+
+# VCS / env / local state
+.git/
+.env
+.env.*
+.wrangler/
+.dev.vars
+.DS_Store
+
+# Large binary / media assets — keep out of context window
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.wav
+*.mp3
+*.flac
+*.aiff
+*.psd
+*.ai
+*.sketch
+*.fig
+*.onnx
+*.pt
+*.pth
+*.bin
+*.model
+*.zip
+*.tar
+*.tar.gz
+*.dmg
+*.pkg
+*.exe
+
+# Lockfiles — large, rarely need full read
+package-lock.json
+pnpm-lock.yaml
+yarn.lock

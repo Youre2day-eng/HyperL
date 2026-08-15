@@ -81,3 +81,31 @@ Each theme sets: background, accent color, card style, display font, body font, 
 - **Font**: Bebas Neue
 - **Entrance**: Slide
 - **Avatar Idle**: None
+
+## Standard
+- **BG**: `#f7f7f4` + fine dot grid
+- **Accent**: `#16181d` near-black
+- **Card**: Clean (hairline border, quiet shadow)
+- **Font**: Russo One
+- **Entrance**: Fade Up
+
+## Premium
+- **BG**: radial `#1e1e2a → #0a0a12`
+- **Accent**: `#dfe0ea` platinum
+- **Card**: Plaque (brushed metal, engraved)
+- **Font**: Playfair Display
+- **Entrance**: Fade
+
+## Hi-Fi
+- **BG**: `#0b0b0c` + fine horizontal rules
+- **Accent**: `#ffb300` amber
+- **Card**: Meter (live VU bar, audio reactive)
+- **Font**: Russo One
+- **Entrance**: Slide
+
+## Construction
+- **BG**: `#16140f` + diagonal caution stripes
+- **Accent**: `#ffcc00` safety yellow
+- **Card**: Hazard (caution-stripe top edge)
+- **Font**: Black Han Sans
+- **Entrance**: Static Dissolve

@@ -1,8 +1,8 @@
 # HyperL ⚡
 
-> A premium link-in-bio page builder with 10 visual themes, 25 card styles, audio reactivity, background media, and NFC export — all in a single HTML file.
+> A premium link-in-bio page builder with 14 visual themes, 35 card styles, 5 link layouts, audio reactivity, background media, and NFC export — all in a single HTML file.
 
-![Version](https://img.shields.io/badge/version-v21-blueviolet?style=flat-square)
+![Version](https://img.shields.io/badge/version-v22-blueviolet?style=flat-square)
 ![Built with](https://img.shields.io/badge/built%20with-vanilla%20HTML%2FCSS%2FJS-00ffff?style=flat-square)
 ![License](https://img.shields.io/badge/license-MIT-ff00aa?style=flat-square)
 
@@ -25,9 +25,19 @@
 | **Arctic** | Ice blue frosted glass | Frost (frosted glass) |
 | **Holo** | Dark iridescent spectrum | Sigil (octagon shimmer) |
 | **Dark** | Pure black void | Carbon (crosshatch weave) |
+| **Standard** | Clean dot-grid on off-white | Clean (hairline card) |
+| **Premium** | Deep platinum radial | Plaque (brushed metal) |
+| **Hi-Fi** | Amber on deck black | Meter (live VU bar) |
+| **Construction** | Caution stripes on tar | Hazard (stripe edge) |
 
-### 🃏 Card Styles (25 total)
-Glass · Pill · Neon · Minimal · Holo · Retro · Brutal · Paper · Liquid · Obsidian · Slash · Haze · Chip · Circuit · Warrant · Carbon · Velvet · Tensor · Sigil · Stencil · Frost · Ticker · Ingot · Warp · Cryo
+### 🃏 Card Styles (35 total)
+Glass · Pill · Neon · Minimal · Holo · Retro · Brutal · Paper · Liquid · Obsidian · Slash · Haze · Chip · Circuit · Warrant · Carbon · Velvet · Tensor · Sigil · Stencil · Frost · Ticker · Ingot · Warp · Cryo · Clean · Plaque · Meter · Hazard · Ghost · Soft · Elevated · Tape · Mesh · Wire
+
+### 📐 Link Layouts
+List · Grid (2-col) · Compact · Tiles (3-col icon grid) · Feature (hero first link)
+
+### 🎚 Surface FX
+Slider-driven dither, grain, pixel grid, breathing, frost veil, background blur/dim and chroma shift. Dither + pixel opacity pulse with the music.
 
 ### 🎬 Background Media
 - **Photo Slideshow** — upload a folder of photos, they loop behind your content
@@ -50,8 +60,8 @@ Upload any audio track. Bass frequencies drive:
 Per-theme display fonts + body font selector. 20+ curated typefaces including Orbitron, Space Mono, Cinzel, Monoton, Bebas Neue, Major Mono Display.
 
 ### 📤 Export
-- **HTML Export** — single self-contained file, no CDN dependencies
-- **NFC Export** — tap-to-open NFC tag data URI
+- **HTML Export** — single self-contained file. Preview and export share one stylesheet, one markup builder and one audio reactor, so what you see is literally what ships.
+- **NFC** — write tags from the builder (Android Chrome), or from the exported page itself via `?nfc`. No app needed on Android; iPhone taps read tags fine but can't write them.
 
 ### 🎛 Builder Controls
 - Profile: name, bio, avatar (upload, circle/square/hex shape), glow, ring

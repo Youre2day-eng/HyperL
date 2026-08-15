@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LINKFORGE</title>
+<title>HyperL — NFC Link Hub Builder</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Bebas+Neue&family=Permanent+Marker&family=Space+Mono:wght@400;700&family=Abril+Fatface&family=Comfortaa:wght@400;700&family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=VT323&family=Special+Elite&family=Monoton&family=Lobster&family=Bungee&family=Russo+One&family=Major+Mono+Display&family=UnifrakturMaguntia&family=Black+Han+Sans&family=Rubik+Glitch&family=Righteous&family=Creepster&family=Bungee+Shade&family=Faster+One&family=Sigmar+One&display=swap" rel="stylesheet">
@@ -112,6 +112,22 @@ html,body{height:100%;overflow:hidden;background:#080810;color:#fff;font-family:
 #ltview{width:100%;height:100%;overflow-y:auto;scrollbar-width:none;position:relative;}
 #ltview::-webkit-scrollbar{display:none;}
 
+/* TOAST (builder) */
+#toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-70px);background:rgba(0,0,0,.92);color:#00ff88;border:1px solid #00ff88;padding:9px 18px;border-radius:10px;font-family:'Orbitron',monospace;font-size:10px;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap;}
+#toast.show{transform:translateX(-50%) translateY(0);}
+
+/* INFO PANEL (builder) */
+.fx-ref{font-size:10px;color:rgba(255,255,255,.38);line-height:1.9;}
+.fx-ref span{font-family:'Space Mono',monospace;font-size:9px;}
+
+/* PRESET CHIPS (builder) */
+.preset-chips{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px;}
+.preset-chip{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:7px;cursor:pointer;font-size:11px;border:1px solid rgba(255,255,255,.09);color:rgba(255,255,255,.6);background:rgba(255,255,255,.03);transition:all .15s;font-family:'Rajdhani',sans-serif;}
+.preset-chip:hover{background:rgba(0,255,255,.08);border-color:rgba(0,255,255,.3);color:#fff;}
+</style>
+
+<!-- ═══ PAGE CSS — SHARED BY PREVIEW *AND* EXPORT (one engine, preview==export) ═══ -->
+<style id="page-css">
 /* ── LINKTREE PAGE ── */
 #ltpage{min-height:100%;padding:68px 20px 40px;display:flex;flex-direction:column;align-items:center;position:relative;transition:background .4s,color .4s;color:var(--text);}
 
@@ -502,13 +518,109 @@ html,body{height:100%;overflow:hidden;background:#080810;color:#fff;font-family:
 @keyframes ransomWiggle{0%{transform:var(--base-transform,rotate(0deg)) scale(1);}25%{transform:var(--base-transform,rotate(0deg)) scale(1.15);}75%{transform:var(--base-transform,rotate(0deg)) scale(1.06);}100%{transform:var(--base-transform,rotate(0deg)) scale(1);}}
 .fx-ransom-char.wiggle{animation:ransomWiggle .22s ease-out both;}
 
-/* TOAST */
-#toast{position:fixed;top:18px;left:50%;transform:translateX(-50%) translateY(-70px);background:rgba(0,0,0,.92);color:#00ff88;border:1px solid #00ff88;padding:9px 18px;border-radius:10px;font-family:'Orbitron',monospace;font-size:10px;z-index:9999;transition:transform .3s;pointer-events:none;white-space:nowrap;}
-#toast.show{transform:translateX(-50%) translateY(0);}
+/* ── NEW THEME BACKGROUNDS ── */
+.bg-standard{background-color:#f7f7f4;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:22px 22px;}
+.bg-premium{background:radial-gradient(130% 90% at 50% -10%,#1e1e2a 0%,#12121c 45%,#0a0a12 100%);}
+.bg-hifi{background-color:#0b0b0c;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 1px,transparent 1px,transparent 4px);}
+.bg-construction{background-color:#16140f;background-image:repeating-linear-gradient(-45deg,rgba(255,204,0,.055) 0,rgba(255,204,0,.055) 22px,transparent 22px,transparent 44px),linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%);}
 
-/* INFO PANEL */
-.fx-ref{font-size:10px;color:rgba(255,255,255,.38);line-height:1.9;}
-.fx-ref span{font-family:'Space Mono',monospace;font-size:9px;}
+/* CLEAN — standard pro card, hairline border, quiet shadow */
+.cs-clean .lt-inner{background:#ffffff;border:1px solid rgba(17,24,39,.1);border-radius:var(--br,12px);color:#16181d;box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.05);}
+.cs-clean .lt-lbl{color:#16181d;font-weight:600;}
+.cs-clean .lt-arr{color:rgba(22,24,29,.35);}
+.cs-clean .lt-inner:hover{border-color:rgba(17,24,39,.25);box-shadow:0 6px 22px rgba(16,24,40,.1);transform:translateY(-2px);}
+
+/* PLAQUE — brushed platinum plate, engraved text, sheen sweep */
+.cs-plaque .lt-inner{-webkit-mask:none!important;mask:none!important;border-radius:6px;background:linear-gradient(180deg,#f4f4f8 0%,#cfcfda 42%,#e9e9f1 58%,#b9b9c6 100%);color:#22222c;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border:1px solid #9d9dac;box-shadow:0 1px 0 #ffffff inset,0 -2px 0 #8e8e9e inset,0 6px 0 #6f6f80,0 8px 16px rgba(0,0,0,.5);overflow:hidden;}
+.cs-plaque .lt-inner::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0,rgba(255,255,255,.14) 1px,transparent 1px,transparent 3px);pointer-events:none;}
+.cs-plaque .lt-inner::after{content:'';position:absolute;top:-60%;left:-40%;width:30%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-22deg) translateX(-120%);transition:transform .6s;pointer-events:none;}
+.cs-plaque .lt-inner:hover::after{transform:skewX(-22deg) translateX(700%);}
+.cs-plaque .lt-lbl{color:#22222c;text-shadow:0 1px 0 rgba(255,255,255,.65);}
+.cs-plaque .lt-arr{color:rgba(34,34,44,.4);}
+.cs-plaque .lt-inner:active{box-shadow:0 1px 0 #fff inset,0 2px 0 #6f6f80,0 3px 8px rgba(0,0,0,.4);transform:translateY(4px);}
+
+/* METER — hi-fi deck strip with live VU bar (audio reactive via --vu) */
+.cs-meter .lt-inner{-webkit-mask:none!important;mask:none!important;background:linear-gradient(180deg,#131316,#0d0d10);border:1px solid #2a2a2f;border-top-color:#3a3a41;border-radius:6px;color:#ffb300;font-family:'Space Mono',monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;padding-left:28px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 4px 14px rgba(0,0,0,.6);}
+.cs-meter .lt-inner::before{content:'';position:absolute;left:11px;top:15%;bottom:15%;width:6px;border-radius:2px;background:linear-gradient(0deg,#00d060 0%,#00d060 55%,#ffb300 55%,#ffb300 82%,#ff3b30 82%);clip-path:inset(calc((1 - var(--vu,.35))*100%) 0 0 0);transition:clip-path .09s linear;}
+.cs-meter .lt-inner::after{content:'';position:absolute;left:10px;top:calc(15% - 1px);bottom:calc(15% - 1px);width:8px;border-radius:2px;border:1px solid rgba(255,255,255,.14);pointer-events:none;}
+.cs-meter .lt-lbl{color:#ffb300;}
+.cs-meter .lt-arr{color:rgba(255,179,0,.4);}
+.cs-meter .lt-inner:hover{border-color:#ffb300;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 16px rgba(255,179,0,.18),0 4px 14px rgba(0,0,0,.6);}
+
+/* HAZARD — construction plate, caution-stripe top edge, stamped press */
+.cs-hazard .lt-inner{-webkit-mask:none!important;mask:none!important;background:#17150f;border:2px solid #35311f;border-radius:4px;color:#ffcc00;font-weight:900;letter-spacing:.14em;text-transform:uppercase;padding-top:18px;box-shadow:0 4px 0 #0a0906,0 6px 14px rgba(0,0,0,.55);}
+.cs-hazard .lt-inner::before{content:'';position:absolute;top:0;left:0;right:0;height:7px;background:repeating-linear-gradient(-45deg,#ffcc00 0,#ffcc00 10px,#141209 10px,#141209 20px);pointer-events:none;}
+.cs-hazard .lt-lbl{color:#ffcc00;}
+.cs-hazard .lt-arr{color:rgba(255,204,0,.45);}
+.cs-hazard .lt-inner:hover{border-color:#ffcc00;box-shadow:0 4px 0 #0a0906,0 0 18px rgba(255,204,0,.22);transform:translate(-1px,-1px);}
+.cs-hazard .lt-inner:active{transform:translateY(3px);box-shadow:0 1px 0 #0a0906;}
+
+/* ── LINK LAYOUTS — one class on .lt-links changes the whole arrangement ── */
+.lay-grid .lt-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.lay-grid .lt-inner{padding:12px 12px;}
+.lay-grid .lt-lbl{font-size:12.5px;}
+.lay-grid .lt-arr{display:none;}
+.lay-compact .lt-links{gap:5px;}
+.lay-compact .lt-inner{padding:8px 14px;}
+.lay-compact .lt-lbl{font-size:13px;}
+.lay-tiles .lt-links{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+.lay-tiles .lt-inner{flex-direction:column;gap:6px;padding:14px 6px;text-align:center;justify-content:center;min-height:84px;}
+.lay-tiles .lt-lbl{flex:none;font-size:10.5px;line-height:1.25;}
+.lay-tiles .lt-ico{font-size:24px;}
+.lay-tiles .lt-thumb{width:34px;height:34px;}
+.lay-tiles .lt-arr{display:none;}
+.lay-feature .lt-a:first-child .lt-inner{padding:26px 18px;}
+.lay-feature .lt-a:first-child .lt-lbl{font-size:19px;font-weight:800;}
+.lay-feature .lt-a:first-child .lt-ico{font-size:24px;}
+
+/* LINK THUMBNAIL — uploaded image in place of the emoji icon */
+.lt-thumb{width:28px;height:28px;border-radius:7px;object-fit:cover;flex-shrink:0;display:block;}
+
+/* ── 6 MORE CARD STYLES — spanning the fidelity band ──
+   quiet → ghost/soft · standard → elevated · craft → tape · rich → mesh/wire */
+.cs-ghost .lt-inner{background:transparent;border:1px solid var(--card-border);border-radius:var(--br,14px);color:var(--text);}
+.cs-ghost .lt-inner:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,transparent);}
+
+.cs-soft .lt-inner{background:color-mix(in srgb,var(--lc,var(--accent)) 14%,transparent);border:none;border-radius:calc(var(--br,14px) + 6px);color:var(--card-text);font-weight:600;}
+.cs-soft .lt-inner:hover{background:color-mix(in srgb,var(--lc,var(--accent)) 24%,transparent);transform:translateY(-2px);}
+
+.cs-elevated .lt-inner{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--br,14px);color:var(--card-text);box-shadow:0 2px 4px rgba(0,0,0,.12),0 10px 24px -6px rgba(0,0,0,.28);}
+.cs-elevated .lt-inner:hover{box-shadow:0 4px 8px rgba(0,0,0,.16),0 18px 38px -8px rgba(0,0,0,.4);transform:translateY(-3px);}
+
+/* TAPE — washi tape strip, torn ends, slight rotation per row */
+.cs-tape .lt-a{background:transparent!important;}
+.cs-tape .lt-inner{-webkit-mask:none!important;mask:none!important;border-radius:0;background:color-mix(in srgb,var(--lc,var(--accent)) 30%,#fff);color:#22201a;border:none;font-weight:700;letter-spacing:.04em;transform:rotate(-.5deg);clip-path:polygon(0 6%,3% 0,97% 4%,100% 0,100% 94%,97% 100%,3% 96%,0 100%);box-shadow:0 2px 6px rgba(0,0,0,.18);}
+.cs-tape .lt-a:nth-child(even) .lt-inner{transform:rotate(.7deg);}
+.cs-tape .lt-lbl{color:#22201a;}
+.cs-tape .lt-arr{color:rgba(34,32,26,.35);}
+.cs-tape .lt-inner:hover{filter:brightness(1.06);transform:rotate(0deg) scale(1.02);}
+
+/* MESH — soft multi-point gradient mesh, premium editorial */
+.cs-mesh .lt-inner{background:radial-gradient(120% 140% at 12% 20%,color-mix(in srgb,var(--lc,var(--accent)) 42%,transparent) 0%,transparent 55%),radial-gradient(100% 120% at 88% 80%,color-mix(in srgb,var(--accent) 32%,transparent) 0%,transparent 60%),var(--card-bg);border:1px solid var(--card-border);border-radius:calc(var(--br,14px) + 4px);color:var(--card-text);box-shadow:0 8px 30px -10px rgba(0,0,0,.5);}
+.cs-mesh .lt-inner:hover{filter:saturate(1.25) brightness(1.08);transform:translateY(-2px);}
+
+/* WIRE — technical wireframe, corner registration ticks */
+.cs-wire .lt-inner{-webkit-mask:none!important;mask:none!important;background:transparent;border:1px solid color-mix(in srgb,var(--lc,var(--accent)) 45%,transparent);border-radius:0;color:var(--lc,var(--accent));font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;}
+.cs-wire .lt-inner::before{content:'';position:absolute;inset:3px;border:1px solid color-mix(in srgb,var(--lc,var(--accent)) 18%,transparent);pointer-events:none;}
+.cs-wire .lt-inner::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--lc,var(--accent)) 7px,transparent 7px) 0 0/100% 1px no-repeat,linear-gradient(-90deg,var(--lc,var(--accent)) 7px,transparent 7px) 100% 100%/100% 1px no-repeat;}
+.cs-wire .lt-inner:hover{background:color-mix(in srgb,var(--lc,var(--accent)) 9%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--lc,var(--accent)) 20%,transparent);}
+
+/* ── SURFACE FX — every knob is a CSS var driven by sliders ──
+   --sfx-pulse is written by the audio reactor (bass 0-1) so dither/pixel
+   overlays literally breathe with the music. All layers pointer-events:none. */
+.sfx{position:absolute;inset:0;pointer-events:none;}
+#sfx-veil{z-index:23;backdrop-filter:blur(var(--sfx-veil,0px)) saturate(120%);-webkit-backdrop-filter:blur(var(--sfx-veil,0px)) saturate(120%);}
+#sfx-grain{z-index:24;opacity:var(--sfx-grain,0);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.7'/%3E%3C/svg%3E");mix-blend-mode:overlay;animation:sfxGrainJit 1.1s steps(4) infinite;}
+@keyframes sfxGrainJit{0%{transform:translate(0,0);}25%{transform:translate(-6px,4px);}50%{transform:translate(4px,-6px);}75%{transform:translate(-3px,-3px);}100%{transform:translate(0,0);}}
+#sfx-dither{z-index:24;opacity:calc(var(--sfx-dither,0)*(.72 + var(--sfx-pulse,0)*.28));background-image:radial-gradient(circle at 25% 25%,rgba(0,0,0,.9) 26%,transparent 27%),radial-gradient(circle at 75% 75%,rgba(0,0,0,.9) 26%,transparent 27%);background-size:calc(var(--sfx-dither-size,3)*2px) calc(var(--sfx-dither-size,3)*2px);mix-blend-mode:overlay;}
+#sfx-pixel{z-index:24;opacity:calc(var(--sfx-pixel,0)*(.7 + var(--sfx-pulse,0)*.3));background:conic-gradient(rgba(0,0,0,.6) 25%,transparent 0 50%,rgba(0,0,0,.6) 0 75%,transparent 0) 0 0/var(--sfx-pixel-size,8px) var(--sfx-pixel-size,8px);mix-blend-mode:overlay;animation:sfxPixelBreathe var(--sfx-breathe-spd,5s) ease-in-out infinite;}
+@keyframes sfxPixelBreathe{0%,100%{transform:scale(1);filter:none;}50%{transform:scale(calc(1 + var(--sfx-breathe,0)*.04));filter:blur(calc(var(--sfx-breathe,0)*.6px));}}
+#ltBgLayer{filter:blur(var(--sfx-bgblur,0px));}
+#ltBgLayer::after{content:'';position:absolute;inset:0;background:#000;opacity:var(--sfx-bgdim,0);}
+.has-chroma .lt-content{filter:drop-shadow(calc(var(--sfx-chroma,0)*1px) 0 0 rgba(255,0,90,.4)) drop-shadow(calc(var(--sfx-chroma,0)*-1px) 0 0 rgba(0,210,255,.4));}
+/* card breathing — placed after link-idle rules so it wins when enabled */
+.has-breathe .lt-a{animation:sfxCardBreathe var(--sfx-breathe-spd,5s) ease-in-out infinite;}
+@keyframes sfxCardBreathe{0%,100%{transform:scale(1);}50%{transform:scale(calc(1 + var(--sfx-breathe,0)*.012));}}
 </style>
 </head>
 <body>
@@ -519,8 +631,8 @@ html,body{height:100%;overflow:hidden;background:#080810;color:#fff;font-family:
   <!-- BUILDER -->
   <div id="builder">
     <div id="bheader">
-      <div id="blogo">LINKFORGE</div>
-      <div class="badge">v2</div>
+      <div id="blogo">HYPERL</div>
+      <div class="badge">v22</div>
     </div>
 
     <div id="btabs">
@@ -585,6 +697,9 @@ html,body{height:100%;overflow:hidden;background:#080810;color:#fff;font-family:
         </div>
         <div id="links-list"></div>
         <button class="add-btn" onclick="addLink()">+ Add Link</button>
+        <hr class="divider">
+        <div class="stitle">Quick Add</div>
+        <div class="preset-chips" id="preset-chips"></div>
       </div>
 
       <!-- THEME -->
@@ -601,6 +716,10 @@ html,body{height:100%;overflow:hidden;background:#080810;color:#fff;font-family:
         <div class="stitle">Grid Color <span style="opacity:.4;font-size:8px;">(Blueprint theme)</span></div>
         <div class="swatches" id="grid-swatches"></div>
         <div class="field"><label>Custom Grid</label><input type="color" id="grid-custom" value="#0066cc" oninput="S('theme.gridColor',this.value)"></div>
+
+        <hr class="divider">
+        <div class="stitle">Link Layout</div>
+        <div class="opts c3" id="layout-opts"></div>
 
         <hr class="divider">
         <div class="stitle">Card Style</div>
@@ -727,6 +846,32 @@ html,body{height:100%;overflow:hidden;background:#080810;color:#fff;font-family:
         <div class="trow"><span class="tlbl">Audio Reactive</span><button class="tog on" id="tog-audioReactive" onclick="TG('fx.audioReactive')"></button></div>
 
         <hr class="divider">
+        <div class="stitle">Surface FX — <span style="opacity:.5;font-size:9px;">dither · grain · pixel breathing</span></div>
+        <div class="field"><label>Dither <span class="range-val" id="sfx-dither-val">0</span></label>
+          <input type="range" id="sfx-dither-in" min="0" max="1" step="0.05" value="0" oninput="SF('dither',+this.value);document.getElementById('sfx-dither-val').textContent=this.value"></div>
+        <div class="field"><label>Dither Size <span class="range-val" id="sfx-dithersize-val">3</span></label>
+          <input type="range" id="sfx-dithersize-in" min="1" max="6" step="0.5" value="3" oninput="SF('ditherSize',+this.value);document.getElementById('sfx-dithersize-val').textContent=this.value"></div>
+        <div class="field"><label>Grain <span class="range-val" id="sfx-grain-val">0</span></label>
+          <input type="range" id="sfx-grain-in" min="0" max="1" step="0.05" value="0" oninput="SF('grain',+this.value);document.getElementById('sfx-grain-val').textContent=this.value"></div>
+        <div class="field"><label>Pixel Grid <span class="range-val" id="sfx-pixel-val">0</span></label>
+          <input type="range" id="sfx-pixel-in" min="0" max="1" step="0.05" value="0" oninput="SF('pixel',+this.value);document.getElementById('sfx-pixel-val').textContent=this.value"></div>
+        <div class="field"><label>Pixel Size <span class="range-val" id="sfx-pixelsize-val">8px</span></label>
+          <input type="range" id="sfx-pixelsize-in" min="3" max="24" step="1" value="8" oninput="SF('pixelSize',+this.value);document.getElementById('sfx-pixelsize-val').textContent=this.value+'px'"></div>
+        <div class="field"><label>Breathe — cards + pixel grid <span class="range-val" id="sfx-breathe-val">0</span></label>
+          <input type="range" id="sfx-breathe-in" min="0" max="1" step="0.05" value="0" oninput="SF('breathe',+this.value);document.getElementById('sfx-breathe-val').textContent=this.value"></div>
+        <div class="field"><label>Breathe Speed <span class="range-val" id="sfx-breathespd-val">5s</span></label>
+          <input type="range" id="sfx-breathespd-in" min="2" max="10" step="0.5" value="5" oninput="SF('breatheSpeed',+this.value);document.getElementById('sfx-breathespd-val').textContent=this.value+'s'"></div>
+        <div class="field"><label>Frost Veil Blur <span class="range-val" id="sfx-veil-val">0px</span></label>
+          <input type="range" id="sfx-veil-in" min="0" max="8" step="0.5" value="0" oninput="SF('veil',+this.value);document.getElementById('sfx-veil-val').textContent=this.value+'px'"></div>
+        <div class="field"><label>BG Media Blur <span class="range-val" id="sfx-bgblur-val">0px</span></label>
+          <input type="range" id="sfx-bgblur-in" min="0" max="20" step="1" value="0" oninput="SF('bgBlur',+this.value);document.getElementById('sfx-bgblur-val').textContent=this.value+'px'"></div>
+        <div class="field"><label>BG Media Dim <span class="range-val" id="sfx-bgdim-val">0</span></label>
+          <input type="range" id="sfx-bgdim-in" min="0" max="0.8" step="0.05" value="0" oninput="SF('bgDim',+this.value);document.getElementById('sfx-bgdim-val').textContent=this.value"></div>
+        <div class="field"><label>Chroma Shift <span class="range-val" id="sfx-chroma-val">0</span></label>
+          <input type="range" id="sfx-chroma-in" min="0" max="6" step="0.5" value="0" oninput="SF('chroma',+this.value);document.getElementById('sfx-chroma-val').textContent=this.value"></div>
+        <button class="btn btn-gh btn-sm btn-fw" onclick="resetSurface()">↺ Reset Surface FX</button>
+
+        <hr class="divider">
         <div class="stitle">Visual Overlays</div>
         <div class="trow"><span class="tlbl">Scanlines (buttons)</span><button class="tog" id="tog-scanlines" onclick="TG('fx.scanlines')"></button></div>
         <div class="trow"><span class="tlbl">Vignette (buttons)</span><button class="tog" id="tog-vignette" onclick="TG('fx.vignette')"></button></div>
@@ -791,10 +936,15 @@ html,body{height:100%;overflow:hidden;background:#080810;color:#fff;font-family:
         <span style="margin-left:auto;font-size:10px;color:rgba(0,173,181,.6);">→</span>
       </a>
       <div style="font-size:10px;color:rgba(255,255,255,.2);margin-bottom:18px;">Export → drag the HTML file to Netlify → paste the URL above.</div>
+      <div style="background:rgba(0,255,136,.06);border:1px solid rgba(0,255,136,.22);border-radius:9px;padding:9px 13px;margin-bottom:12px;">
+        <div style="font-size:11px;font-weight:700;color:#00ff88;font-family:'Orbitron',monospace;letter-spacing:.5px;">📱 NO-APP PHONE FLOW</div>
+        <div style="font-size:10px;color:rgba(255,255,255,.45);margin-top:3px;line-height:1.6;">Every export has a built-in NFC writer: open your hosted page on Android Chrome with <span style="color:#00ff88;font-family:'Space Mono',monospace;">?nfc</span> added to the URL → tap WRITE → done. Any URL fits even the smallest NTAG213 tag.</div>
+      </div>
       <div id="nfc-status" style="font-size:12px;color:#ff6600;min-height:18px;margin-bottom:14px;text-align:center;"></div>
-      <div style="display:flex;gap:10px;">
-        <button id="nfc-write-btn" onclick="doNFCWrite()" style="flex:1;background:linear-gradient(135deg,#ff6600,#ff00aa);border:none;color:#fff;padding:11px;border-radius:9px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;">WRITE TO TAG</button>
-        <button id="nfc-copy-btn" onclick="doNFCCopy()" style="display:none;flex:1;background:rgba(255,100,0,.15);border:1px solid rgba(255,100,0,.4);color:#ff6600;padding:11px;border-radius:9px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;">COPY URL</button>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button id="nfc-write-btn" onclick="doNFCWrite()" style="flex:1;min-width:120px;background:linear-gradient(135deg,#ff6600,#ff00aa);border:none;color:#fff;padding:11px;border-radius:9px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;">WRITE URL</button>
+        <button id="nfc-vcard-btn" onclick="doNFCWriteVcard()" style="display:none;flex:1;min-width:120px;background:rgba(0,255,136,.14);border:1px solid rgba(0,255,136,.4);color:#00ff88;padding:11px;border-radius:9px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;">WRITE CONTACT</button>
+        <button id="nfc-copy-btn" onclick="doNFCCopy()" style="display:none;flex:1;min-width:120px;background:rgba(255,100,0,.15);border:1px solid rgba(255,100,0,.4);color:#ff6600;padding:11px;border-radius:9px;font-family:'Orbitron',monospace;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;">COPY URL</button>
         <button onclick="closeNFCModal()" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.5);padding:11px 16px;border-radius:9px;font-size:12px;cursor:pointer;">✕</button>
       </div>
     </div>
@@ -893,10 +1043,40 @@ const THEMES=[
    secBg:'rgba(255,255,255,.03)', secBorder:'rgba(255,255,255,.07)',
    ghostBg:'rgba(4,4,4,.98)', ghostBorder:'rgba(255,255,255,.16)',
    audioBg:'rgba(255,255,255,.03)', saveGrad:'linear-gradient(135deg,#555,#333)', saveTxt:'#fff'},
+
+  {id:'standard', name:'Standard', bg:'bg-standard', bgColor:'#f7f7f4',
+   accent:'#16181d', text:'#16181d', sub:'rgba(22,24,29,.55)',
+   cardBg:'#ffffff', cardBorder:'rgba(17,24,39,.12)', cardText:'#16181d',
+   secBg:'rgba(255,255,255,.85)', secBorder:'rgba(17,24,39,.1)',
+   ghostBg:'rgba(255,255,255,.98)', ghostBorder:'rgba(17,24,39,.16)',
+   audioBg:'rgba(255,255,255,.75)', saveGrad:'linear-gradient(135deg,#16181d,#3a3f4a)', saveTxt:'#fff'},
+
+  {id:'premium', name:'Premium', bg:'bg-premium', bgColor:'#0e0e16',
+   accent:'#dfe0ea', text:'#e8e8f0', sub:'rgba(232,232,240,.5)',
+   cardBg:'rgba(223,224,234,.06)', cardBorder:'rgba(223,224,234,.18)', cardText:'#e8e8f0',
+   secBg:'rgba(223,224,234,.05)', secBorder:'rgba(223,224,234,.14)',
+   ghostBg:'rgba(10,10,18,.98)', ghostBorder:'rgba(223,224,234,.25)',
+   audioBg:'rgba(223,224,234,.05)', saveGrad:'linear-gradient(135deg,#e8e8f0,#a9aaba)', saveTxt:'#111'},
+
+  {id:'hifi', name:'Hi-Fi', bg:'bg-hifi', bgColor:'#0b0b0c',
+   accent:'#ffb300', text:'#f2e8d5', sub:'rgba(242,232,213,.5)',
+   cardBg:'rgba(255,179,0,.06)', cardBorder:'rgba(255,179,0,.2)', cardText:'#f2e8d5',
+   secBg:'rgba(255,179,0,.04)', secBorder:'rgba(255,179,0,.14)',
+   ghostBg:'rgba(8,8,9,.98)', ghostBorder:'rgba(255,179,0,.3)',
+   audioBg:'rgba(255,179,0,.04)', saveGrad:'linear-gradient(135deg,#ffb300,#ff8800)', saveTxt:'#000'},
+
+  {id:'construction', name:'Constructn', bg:'bg-construction', bgColor:'#16140f',
+   accent:'#ffcc00', text:'#f5e9c8', sub:'rgba(245,233,200,.5)',
+   cardBg:'rgba(255,204,0,.06)', cardBorder:'rgba(255,204,0,.22)', cardText:'#f5e9c8',
+   secBg:'rgba(255,204,0,.04)', secBorder:'rgba(255,204,0,.15)',
+   ghostBg:'rgba(10,9,6,.98)', ghostBorder:'rgba(255,204,0,.3)',
+   audioBg:'rgba(255,204,0,.04)', saveGrad:'linear-gradient(135deg,#ffcc00,#ff9500)', saveTxt:'#000'},
 ];
 const ACCENTS=['#00ffff','#ff00ff','#00ff88','#ff6600','#ffff00','#ff0044','#8844ff','#44ffaa','#ffd700','#ff71ce','#01cdfe','#ffffff'];
 const GRIDS=['#0066cc','#00aa44','#cc0066','#6600cc','#cc6600','#cc0000','#4499ff'];
-const CARD_STYLES=[{id:'glass',n:'Glass'},{id:'pill',n:'Pill'},{id:'neon',n:'Neon'},{id:'minimal',n:'Minimal'},{id:'holo',n:'Holo'},{id:'retro',n:'Retro'},{id:'brutal',n:'Brutal'},{id:'paper',n:'Paper'},{id:'liquid',n:'Liquid'},{id:'obsidian',n:'Obsidian'},{id:'slash',n:'Slash'},{id:'haze',n:'Haze'},{id:'chip',n:'Chip'},{id:'circuit',n:'Circuit'},{id:'warrant',n:'Warrant'},{id:'carbon',n:'Carbon'},{id:'velvet',n:'Velvet'},{id:'tensor',n:'Tensor'},{id:'sigil',n:'Sigil'},{id:'stencil',n:'Stencil'},{id:'frost',n:'Frost'},{id:'ticker',n:'Ticker'},{id:'ingot',n:'Ingot'},{id:'warp',n:'Warp'},{id:'cryo',n:'Cryo'}];
+const CARD_STYLES=[{id:'glass',n:'Glass'},{id:'pill',n:'Pill'},{id:'neon',n:'Neon'},{id:'minimal',n:'Minimal'},{id:'holo',n:'Holo'},{id:'retro',n:'Retro'},{id:'brutal',n:'Brutal'},{id:'paper',n:'Paper'},{id:'liquid',n:'Liquid'},{id:'obsidian',n:'Obsidian'},{id:'slash',n:'Slash'},{id:'haze',n:'Haze'},{id:'chip',n:'Chip'},{id:'circuit',n:'Circuit'},{id:'warrant',n:'Warrant'},{id:'carbon',n:'Carbon'},{id:'velvet',n:'Velvet'},{id:'tensor',n:'Tensor'},{id:'sigil',n:'Sigil'},{id:'stencil',n:'Stencil'},{id:'frost',n:'Frost'},{id:'ticker',n:'Ticker'},{id:'ingot',n:'Ingot'},{id:'warp',n:'Warp'},{id:'cryo',n:'Cryo'},{id:'clean',n:'Clean'},{id:'plaque',n:'Plaque'},{id:'meter',n:'Meter'},{id:'hazard',n:'Hazard'},
+{id:'ghost',n:'Ghost'},{id:'soft',n:'Soft'},{id:'elevated',n:'Elevated'},{id:'tape',n:'Tape'},{id:'mesh',n:'Mesh'},{id:'wire',n:'Wire'}];
+const LAYOUTS=[{id:'list',n:'List'},{id:'grid',n:'Grid'},{id:'compact',n:'Compact'},{id:'tiles',n:'Tiles'},{id:'feature',n:'Feature'}];
 const CORNER_OPTS=[{id:'none',n:'None'},{id:'dollar',n:'Dollar'},{id:'royal',n:'Royal'},{id:'blueprint',n:'Blueprint'}];
 const BORDER_OPTS=[{id:'none',n:'None'},{id:'dotted',n:'Dotted'},{id:'solid',n:'Solid'},{id:'neon',n:'Neon'}];
 const ENTRANCE=[{id:'fadeUp',n:'Fade Up'},{id:'glitchIn',n:'Glitch'},{id:'matrix',n:'Matrix'},{id:'fade',n:'Fade'},{id:'zoom',n:'Zoom'},{id:'slide',n:'Slide'},{id:'beamScan',n:'Beam Scan'},{id:'magneticSnap',n:'Mag Snap'},{id:'staticDissolve',n:'Static'},{id:'liquidPour',n:'Liquid'}];
@@ -922,30 +1102,44 @@ const THEME_FONTS={
   arctic:['Comfortaa','Rajdhani'],
   holo:['Orbitron','Rajdhani'],
   dark:['Bebas Neue','Rajdhani'],
+  standard:['Russo One','Rajdhani'],
+  premium:['Playfair Display','Rajdhani'],
+  hifi:['Russo One','Space Mono'],
+  construction:['Black Han Sans','Rajdhani'],
 };
+// Values MUST exist in FX_MAP — invalid ids silently fall back to fx-glow
 const THEME_FX={
-  cyberpunk:'neon-sign',
-  blueprint:'scanline',
-  paper:'burn',
-  notebook:'typewriter',
-  vaporwave:'aurora',
+  cyberpunk:'glitch',
+  blueprint:'wire',
+  paper:'type',
+  notebook:'type',
+  vaporwave:'chroma',
   terminal:'matrix',
-  luxury:'pulse',
-  arctic:'frost',
+  luxury:'glow',
+  arctic:'offset',
   holo:'hologram',
-  dark:'void',
+  dark:'blocky',
+  standard:'offset',
+  premium:'glow',
+  hifi:'crt',
+  construction:'blocky',
 };
+// Values MUST exist in HOVER — invalid ids leave cards with no hover at all
 const THEME_HOVER={
-  cyberpunk:'shatter',
-  blueprint:'magnetic-pull',
+  cyberpunk:'glow',
+  blueprint:'slide',
   paper:'lift',
   notebook:'lift',
-  vaporwave:'holographic-sweep',
-  terminal:'void-collapse',
+  vaporwave:'glow',
+  terminal:'scale',
   luxury:'glow',
-  arctic:'magnetic-pull',
-  holo:'holographic-sweep',
-  dark:'void-collapse',
+  arctic:'lift',
+  holo:'scale',
+  dark:'lift',
+  standard:'lift',
+  premium:'glow',
+  hifi:'scale',
+  construction:'lift',
 };
 const THEME_CARDS={
   cyberpunk:'circuit',
@@ -958,21 +1152,28 @@ const THEME_CARDS={
   arctic:'frost',
   holo:'sigil',
   dark:'carbon',
+  standard:'clean',
+  premium:'plaque',
+  hifi:'meter',
+  construction:'hazard',
 };
 const THEME_BTN_FONT={
   cyberpunk:'Orbitron',blueprint:'Rajdhani',paper:'Special Elite',notebook:'Permanent Marker',
   vaporwave:'Monoton',terminal:'Space Mono',luxury:'Cinzel',arctic:'Comfortaa',
   holo:'Major Mono Display',dark:'Bebas Neue',
+  standard:'Rajdhani',premium:'Playfair Display',hifi:'Space Mono',construction:'Black Han Sans',
 };
 const THEME_ANIM={
   cyberpunk:'glitchIn',blueprint:'beamScan',paper:'fadeUp',notebook:'fadeUp',
   vaporwave:'staticDissolve',terminal:'matrix',luxury:'fade',arctic:'magneticSnap',
   holo:'zoom',dark:'slide',
+  standard:'fadeUp',premium:'fade',hifi:'slide',construction:'staticDissolve',
 };
 const THEME_AVATAR_IDLE={
   cyberpunk:'pulse',blueprint:'none',paper:'float',notebook:'float',
   vaporwave:'float',terminal:'pulse',luxury:'none',arctic:'pulse',
   holo:'spin',dark:'none',
+  standard:'none',premium:'none',hifi:'pulse',construction:'none',
 };
 
 let state={
@@ -987,7 +1188,7 @@ let state={
   theme:{
     preset:'cyberpunk',accentColor:'#00ffff',gridColor:'#0066cc',
     font:'Orbitron',bodyFont:'Rajdhani',
-    cardStyle:'glass',cornerStyle:'dollar',borderStyle:'none',
+    cardStyle:'glass',cornerStyle:'dollar',borderStyle:'none',layout:'list',
     borderRadius:14,avatarGlow:true,avatarRing:false,
     bgType:'preset',bgPhotos:[],bgVideo:null,bgVideoType:'',
     bgCropX:50,bgCropY:50,bgZoom:1,
@@ -1001,9 +1202,29 @@ let state={
     wordEffect:'glow',
     audioFile:null,audioName:'',audioAutoplay:false,audioLoop:true,audioReactive:true,
     vizStyle:'bars',scanlines:false,vignette:false,btnDivider:false,
+    surface:{dither:0,ditherSize:3,grain:0,pixel:0,pixelSize:8,breathe:0,breatheSpeed:5,veil:0,bgBlur:0,bgDim:0,chroma:0},
   },
   logos:[],
 };
+const SURFACE_DEFAULTS={dither:0,ditherSize:3,grain:0,pixel:0,pixelSize:8,breathe:0,breatheSpeed:5,veil:0,bgBlur:0,bgDim:0,chroma:0};
+
+// Quick-add link presets — what people actually put on an NFC hub
+const LINK_PRESETS=[
+  {n:'Instagram',i:'📸',u:'https://instagram.com/'},
+  {n:'TikTok',i:'🎵',u:'https://tiktok.com/@'},
+  {n:'YouTube',i:'▶️',u:'https://youtube.com/@'},
+  {n:'X / Twitter',i:'🐦',u:'https://x.com/'},
+  {n:'Spotify',i:'🎧',u:'https://open.spotify.com/artist/'},
+  {n:'SoundCloud',i:'🔊',u:'https://soundcloud.com/'},
+  {n:'Twitch',i:'🎮',u:'https://twitch.tv/'},
+  {n:'Discord',i:'💬',u:'https://discord.gg/'},
+  {n:'Venmo',i:'💸',u:'https://venmo.com/'},
+  {n:'Cash App',i:'💵',u:'https://cash.app/$'},
+  {n:'PayPal',i:'🅿️',u:'https://paypal.me/'},
+  {n:'Booking',i:'📅',u:'https://calendly.com/'},
+  {n:'Email Me',i:'✉️',u:'mailto:'},
+  {n:'My Shop',i:'🛍️',u:'https://'},
+];
 
 // ═══════════════════════════════════════════════════
 //  UTILS
@@ -1163,7 +1384,7 @@ function themeBG(){
   return t.bg;
 }
 function isDark(){
-  return['cyberpunk','vaporwave','terminal','luxury','holo','dark'].includes(state.theme.preset);
+  return['cyberpunk','vaporwave','terminal','luxury','holo','dark','premium','hifi','construction'].includes(state.theme.preset);
 }
 
 function getT(){
@@ -1172,16 +1393,12 @@ function getT(){
   return {...t, accent};
 }
 
-function render(){
-  const p=state.profile,c=state.contact,th=state.theme,fx=state.fx,an=state.anim||{};
-  const T=getT();
-  const accent=T.accent;
-  const bgcls=T.bg;
-
-  // Set ALL theme tokens as CSS vars — everything reads from here
-  const pg=document.getElementById('ltpage');
-  const vars={
-    '--accent':accent,
+// ONE source of truth for theme tokens — preview sets them as live CSS vars,
+// export serializes the same map into an inline style attribute.
+function varsMap(){
+  const th=state.theme,T=getT(),sf=surf();
+  return {
+    '--accent':T.accent,
     '--grid':th.gridColor||'#0066cc',
     '--br':(th.borderRadius||14)+'px',
     '--text':T.text,
@@ -1197,52 +1414,80 @@ function render(){
     '--save-grad':T.saveGrad,
     '--save-txt':T.saveTxt,
     '--page-bg':T.bgColor||'#080014',
+    '--bg-pos-x':(th.bgCropX??50)+'%',
+    '--bg-pos-y':(th.bgCropY??50)+'%',
+    '--bg-zoom':String(th.bgZoom||1),
+    '--bg-tspd':(th.bgTransSpeed||1)+'s',
+    '--sfx-dither':String(sf.dither||0),
+    '--sfx-dither-size':String(sf.ditherSize||3),
+    '--sfx-grain':String(sf.grain||0),
+    '--sfx-pixel':String(sf.pixel||0),
+    '--sfx-pixel-size':(sf.pixelSize||8)+'px',
+    '--sfx-breathe':String(sf.breathe||0),
+    '--sfx-breathe-spd':(sf.breatheSpeed||5)+'s',
+    '--sfx-veil':(sf.veil||0)+'px',
+    '--sfx-bgblur':(sf.bgBlur||0)+'px',
+    '--sfx-bgdim':String(sf.bgDim||0),
+    '--sfx-chroma':String(sf.chroma||0),
   };
-  Object.entries(vars).forEach(([k,v])=>{
-    document.documentElement.style.setProperty(k,v);
-    pg.style.setProperty(k,v);
-  });
+}
+function surf(){
+  if(!state.fx.surface)state.fx.surface={...SURFACE_DEFAULTS};
+  return state.fx.surface;
+}
 
-  // Global speed — build into className below
+// Page root classes — shared by preview and export
+function pageClasses(){
+  const th=state.theme,an=state.anim||{},sf=surf();
   const spd=an.globalSpeed||'1x';
   const spdCls=spd!=='1x'?'spd-'+spd.replace('.',''):'';
+  const borderCls=th.borderStyle&&th.borderStyle!=='none'?'border-'+th.borderStyle:'';
+  const breatheCls=(sf.breathe||0)>0?'has-breathe':'';
+  const chromaCls=(sf.chroma||0)>0?'has-chroma':'';
+  return `${themeBG()} ${spdCls} ${borderCls} ${breatheCls} ${chromaCls} lay-${th.layout||'list'}`.trim().replace(/\s+/g,' ');
+}
 
-  // Avatar html
-  let avInner=p.avatar?`<img src="${p.avatar}" alt="">`:`<span style="font-size:34px">👤</span>`;
+// The page body — IDENTICAL structure in preview and export.
+// mode 'preview': links are divs with click handlers; 'export': real <a href>.
+function buildPageHTML(mode){
+  const p=state.profile,c=state.contact,th=state.theme,fx=state.fx,an=state.anim||{};
+  const T=getT(),accent=T.accent;
+
+  const avInner=p.avatar?`<img src="${p.avatar}" alt="">`:`<span style="font-size:34px">👤</span>`;
   const avGlow=th.avatarGlow?'av-glow':'';
   const avShape=`av-${p.avatarShape||'circle'}`;
   const avWrapCls=`lt-av-wrap${th.avatarRing?' has-ring ring-'+(p.avatarShape||'circle'):''}`;
 
-  // Links html
   const linksHTML=state.links.map(l=>{
     const lc=l.color||accent;
     const cardStyle=l.style||th.cardStyle||'glass';
     const ghost=l.ghost?`<div class="ghost">👁 ${l.ghost}</div>`:'';
-    const ico=l.icon?`<span class="lt-ico">${l.icon}</span>`:'';
+    // uploaded image wins over the emoji icon
+    const ico=l.image?`<img class="lt-thumb" src="${l.image}" alt="">`:(l.icon?`<span class="lt-ico">${l.icon}</span>`:'');
     const lbl=`<span class="lt-lbl">${parseFX(l.label||'Link')}</span>`;
     const hazeBloom=cardStyle==='haze'?'<div class="haze-bloom"></div>':'';
-    return`<div class="lt-a cs-${cardStyle}" style="--lc:${lc}" onclick="handleLinkClick(event,this)" data-url="${l.url||'#'}">
-      ${hazeBloom}
+    const inner=`${hazeBloom}
       <div class="lt-inner">${ico}${lbl}<span class="lt-arr">›</span></div>
-      ${ghost}
-    </div>`;
+      ${ghost}`;
+    return mode==='export'
+      ?`<a class="lt-a cs-${cardStyle}" href="${l.url||'#'}" target="_blank" rel="noopener" style="--lc:${lc}">${inner}</a>`
+      :`<div class="lt-a cs-${cardStyle}" style="--lc:${lc}" onclick="handleLinkClick(event,this)" data-url="${l.url||'#'}">${inner}</div>`;
   }).join('');
 
-  // Contact html — all colors via CSS vars now
+  const at=v=>'@'+String(v||'').replace(/^@/,'');
   const hasContact=Object.values(c).some(v=>v);
   const contactHTML=hasContact?`<div class="lt-contact">
     <div class="ct-title">Contact</div>
     ${c.phone?`<div class="ct-row"><span class="ct-ico">📞</span>${c.phone}</div>`:''}
     ${c.email?`<div class="ct-row"><span class="ct-ico">📧</span>${c.email}</div>`:''}
     ${c.website?`<div class="ct-row"><span class="ct-ico">🌐</span>${c.website}</div>`:''}
-    ${c.instagram?`<div class="ct-row"><span class="ct-ico">📸</span>@${c.instagram}</div>`:''}
-    ${c.twitter?`<div class="ct-row"><span class="ct-ico">🐦</span>@${c.twitter}</div>`:''}
+    ${c.instagram?`<div class="ct-row"><span class="ct-ico">📸</span>${at(c.instagram)}</div>`:''}
+    ${c.twitter?`<div class="ct-row"><span class="ct-ico">🐦</span>${at(c.twitter)}</div>`:''}
     ${c.linkedin?`<div class="ct-row"><span class="ct-ico">💼</span>${c.linkedin}</div>`:''}
-    ${c.tiktok?`<div class="ct-row"><span class="ct-ico">🎵</span>@${c.tiktok}</div>`:''}
+    ${c.tiktok?`<div class="ct-row"><span class="ct-ico">🎵</span>${at(c.tiktok)}</div>`:''}
     <button class="save-btn" onclick="saveContact()">💾 Save to Contacts</button>
   </div>`:'';
 
-  // Audio bar
   const audioHTML=fx.audioFile?`<div class="audio-bar">
     <button class="aplay" id="aplay-btn" onclick="togglePlay()">▶</button>
     <div class="atrack">
@@ -1259,14 +1504,16 @@ function render(){
     ?`<div class="links-backdrop"><div class="${ltLinksCls}" style="${ltLinksStyle}">${linksHTML}</div></div>`
     :`<div class="${ltLinksCls}" style="${ltLinksStyle}">${linksHTML}</div>`;
 
-  const borderCls=th.borderStyle&&th.borderStyle!=='none'?'border-'+th.borderStyle:'';
-
-  const pageHTML=`
+  return `
     <div id="ltBgLayer"></div>
+    <div class="sfx" id="sfx-veil"></div>
+    <div class="sfx" id="sfx-grain"></div>
+    <div class="sfx" id="sfx-dither"></div>
+    <div class="sfx" id="sfx-pixel"></div>
     <div class="frame-bass" id="frame-bass"></div>
     <div class="frame-treble" id="frame-treble"></div>
     ${cornersHTML(th.cornerStyle,accent)}
-    <div style="width:100%;display:flex;flex-direction:column;align-items:center;position:relative;z-index:10;padding-top:8px;">
+    <div class="lt-content" style="width:100%;display:flex;flex-direction:column;align-items:center;position:relative;z-index:10;padding-top:8px;">
       <div class="${avWrapCls}">
         <div class="lt-av ${avShape} ${avGlow} av-idle-${an.avatarIdle||'pulse'}">${avInner}</div>
       </div>
@@ -1275,13 +1522,20 @@ function render(){
       ${audioHTML}
       ${linksSection}
       ${contactHTML}
-      ${(state.logos&&state.logos.length)?`<div class="lt-logos" id="lt-logos-lane">${state.logos.map(lg=>`<div class="lt-logo-item logo-reactive" id="logo-${lg.id}" data-fx="${lg.fx||'none'}">${lg.image?`<img src="${lg.image}" alt="logo">`:'<span style="font-size:22px;opacity:.3">🖼</span>'}</div>`).join('')}</div>`:''}
+      ${(state.logos&&state.logos.length)?`<div class="lt-logos" id="lt-logos-lane">${state.logos.filter(lg=>mode!=='export'||lg.image).map(lg=>`<div class="lt-logo-item logo-reactive" id="logo-${lg.id}" data-fx="${lg.fx||'none'}">${lg.image?`<img src="${lg.image}" alt="logo">`:'<span style="font-size:22px;opacity:.3">🖼</span>'}</div>`).join('')}</div>`:''}
       <div style="height:36px"></div>
     </div>
   `;
+}
 
-  pg.className=`${bgcls} ${spdCls} ${borderCls}`.trim().replace(/\s+/g,' ');
-  pg.innerHTML=pageHTML;
+function render(){
+  const pg=document.getElementById('ltpage');
+  Object.entries(varsMap()).forEach(([k,v])=>{
+    document.documentElement.style.setProperty(k,v);
+    pg.style.setProperty(k,v);
+  });
+  pg.className=pageClasses();
+  pg.innerHTML=buildPageHTML('preview');
   applyBgMedia();
 
   // Always run FX reactor loop
@@ -1289,6 +1543,21 @@ function render(){
 
   // Restore audio element
   rebindAudio();
+}
+
+// Surface FX live setter — updates CSS vars without a full re-render,
+// so sliders stay smooth and don't restart slideshows/audio.
+function SF(key,val){
+  surf()[key]=val;
+  save();
+  const pg=document.getElementById('ltpage');
+  const m=varsMap();
+  ['--sfx-dither','--sfx-dither-size','--sfx-grain','--sfx-pixel','--sfx-pixel-size','--sfx-breathe','--sfx-breathe-spd','--sfx-veil','--sfx-bgblur','--sfx-bgdim','--sfx-chroma'].forEach(k=>{
+    document.documentElement.style.setProperty(k,m[k]);
+    pg.style.setProperty(k,m[k]);
+  });
+  pg.classList.toggle('has-breathe',(surf().breathe||0)>0);
+  pg.classList.toggle('has-chroma',(surf().chroma||0)>0);
 }
 
 // ═══════════════════════════════════════════════════
@@ -1543,7 +1812,7 @@ function startFXLoop(){
       const t=Date.now()/900;
       for(let i=0;i<128;i++) data[i]=Math.abs(Math.sin(t+i*.15))*35+8;
     }
-    audioReactFX(data);
+    audioReactFX(data,themeAccent());
   }
   frame();
 }
@@ -1551,10 +1820,13 @@ function startFXLoop(){
 // ═══════════════════════════════════════════════════
 //  AUDIO REACTIVE FX
 // ═══════════════════════════════════════════════════
-function audioReactFX(data){
+// NOTE: standalone by design — no references to builder state/functions.
+// Export embeds this function verbatim via .toString(), so it must only
+// touch the DOM and its own arguments (accent falls back to the CSS var).
+function audioReactFX(data,accent){
   const page=document.getElementById('ltpage');
   if(!page)return;
-  const accent=themeAccent();
+  accent=accent||getComputedStyle(page).getPropertyValue('--accent').trim()||'#00ffff';
   // bass = low freqs, treble = high freqs
   const bass=data.slice(0,16).reduce((a,b)=>a+b,0)/16/255;
   const mid=data.slice(16,64).reduce((a,b)=>a+b,0)/48/255;
@@ -1566,9 +1838,19 @@ function audioReactFX(data){
   const b=Math.min(bass,1), tr=Math.min(treble,1), m=Math.min(mid,1);
   const a50=accent+'80', a30=accent+'4d', a15=accent+'26';
 
-  // GLOW text — soft bloom, max 14px
+  // SURFACE FX pulse — dither/pixel overlay opacity breathes with bass
+  page.style.setProperty('--sfx-pulse',b.toFixed(3));
+
+  // METER cards — live VU level from bass
+  page.querySelectorAll('.cs-meter .lt-inner').forEach(el=>{
+    el.style.setProperty('--vu',(0.18+b*0.78).toFixed(3));
+  });
+
+  // GLOW text — soft bloom, max 14px. On light-metal/paper cards the accent
+  // fill would vanish into the surface — keep engraved color, glow only.
   page.querySelectorAll('.fx-glow').forEach(el=>{
-    el.style.color=accent;
+    const onLight=el.closest('.cs-plaque,.cs-clean,.cs-ingot,.cs-stencil,.cs-pill');
+    el.style.color=onLight?'':accent;
     el.style.textShadow=`0 0 ${4+b*10}px ${accent}, 0 0 ${8+b*6}px ${a50}`;
   });
 
@@ -1802,6 +2084,13 @@ function renderLinks(){
           <input value="${link.url||''}" oninput="updateLink('${link.id}','url',this.value)" placeholder="https://..."></div>
         <div class="field"><label>Icon (emoji)</label>
           <input value="${link.icon||''}" oninput="updateLink('${link.id}','icon',this.value)" placeholder="🔗" style="width:80px"></div>
+        <div class="field"><label>Image (overrides emoji)</label>
+          <div style="display:flex;gap:6px;align-items:center;">
+            ${link.image?`<img src="${link.image}" style="width:32px;height:32px;border-radius:7px;object-fit:cover;flex-shrink:0;">`:''}
+            <input type="file" id="limg-${link.id}" accept="image/*" style="display:none" onchange="uploadLinkImage('${link.id}',this)">
+            <button class="btn btn-gh btn-sm" onclick="document.getElementById('limg-${link.id}').click()">📷 Upload</button>
+            ${link.image?`<button class="btn btn-rd btn-sm" onclick="updateLink('${link.id}','image',null);renderLinks()">✕</button>`:''}
+          </div></div>
         <div class="field"><label>Ghost Preview Text</label>
           <input value="${link.ghost||''}" oninput="updateLink('${link.id}','ghost',this.value)" placeholder="Hover to see this..."></div>
         <div class="field"><label>Card Style</label>
@@ -1847,6 +2136,56 @@ function addLink(){
   state.links.push({id,label:'New Link',url:'',icon:'🔗',style:'',color:themeAccent(),ghost:''});
   save();renderLinks();render();
   setTimeout(()=>toggleLink(id),50);
+}
+function uploadLinkImage(id,input){
+  const f=input.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=e=>{updateLink(id,'image',e.target.result);renderLinks();};
+  r.readAsDataURL(f);
+}
+function addPreset(idx){
+  const pr=LINK_PRESETS[idx];if(!pr)return;
+  const id=Date.now().toString();
+  state.links.push({id,label:pr.n,url:pr.u,icon:pr.i,style:'',color:themeAccent(),ghost:''});
+  save();renderLinks();render();
+  setTimeout(()=>toggleLink(id),50);
+  toast(`+ ${pr.n} — finish the URL`);
+}
+function renderPresetChips(){
+  const el=document.getElementById('preset-chips');
+  if(!el)return;
+  el.innerHTML=LINK_PRESETS.map((p,i)=>`<div class="preset-chip" onclick="addPreset(${i})"><span>${p.i}</span>${p.n}</div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+//  SURFACE FX UI SYNC
+// ═══════════════════════════════════════════════════
+function resetSurface(){
+  state.fx.surface={...SURFACE_DEFAULTS};
+  save();syncSurfaceUI();render();
+}
+function syncSurfaceUI(){
+  const sf=surf();
+  const map=[
+    ['dither','sfx-dither',v=>v],
+    ['ditherSize','sfx-dithersize',v=>v],
+    ['grain','sfx-grain',v=>v],
+    ['pixel','sfx-pixel',v=>v],
+    ['pixelSize','sfx-pixelsize',v=>v+'px'],
+    ['breathe','sfx-breathe',v=>v],
+    ['breatheSpeed','sfx-breathespd',v=>v+'s'],
+    ['veil','sfx-veil',v=>v+'px'],
+    ['bgBlur','sfx-bgblur',v=>v+'px'],
+    ['bgDim','sfx-bgdim',v=>v],
+    ['chroma','sfx-chroma',v=>v],
+  ];
+  map.forEach(([key,id,fmt])=>{
+    const inp=document.getElementById(id+'-in');
+    const val=document.getElementById(id+'-val');
+    const v=sf[key]??SURFACE_DEFAULTS[key];
+    if(inp)inp.value=v;
+    if(val)val.textContent=fmt(v);
+  });
 }
 
 // ═══════════════════════════════════════════════════
@@ -1926,6 +2265,7 @@ function buildAllOpts(){
   if(tpEl) tpEl.innerHTML=THEMES.map(t=>`<div class="opt ${state.theme.preset===t.id?'on':''}" onclick="pickTheme('${t.id}')">${t.name}</div>`).join('');
   buildSwatches('accent-swatches',ACCENTS,'theme.accentColor');
   buildSwatches('grid-swatches',GRIDS,'theme.gridColor');
+  buildOpts('layout-opts',LAYOUTS,'theme.layout');
   buildOpts('card-styles',CARD_STYLES,'theme.cardStyle');
   buildOpts('corner-styles',CORNER_OPTS,'theme.cornerStyle');
   buildOpts('border-styles',BORDER_OPTS,'theme.borderStyle');
@@ -1983,229 +2323,151 @@ document.addEventListener('click',e=>{
 });
 
 // ═══════════════════════════════════════════════════
-//  EXPORT
+//  EXPORT — one engine: the exported page reuses the SAME #page-css
+//  stylesheet, the SAME buildPageHTML() markup, the SAME varsMap()
+//  tokens and the SAME audioReactFX reactor (embedded via .toString()).
+//  Preview == export by construction.
 // ═══════════════════════════════════════════════════
-function exportHTML(){
-  // Inline everything the viewer needs
-  const accent=themeAccent(),bgcls=themeBG(),dark=isDark();
-  const textCol=dark?'#ffffff':state.theme.preset==='arctic'?'#003366':'#1a1a1a';
-  const th=state.theme,fx=state.fx,p=state.profile,c=state.contact;
+function buildExportHTML(){
+  const th=state.theme,fx=state.fx,an=state.anim||{},p=state.profile;
+  const T=getT(),accent=T.accent;
+  const pageCSS=document.getElementById('page-css').textContent;
+  const fontHref=document.querySelector('link[rel="stylesheet"][href*="fonts.googleapis"]').href;
+  const varsInline=Object.entries(varsMap()).map(([k,v])=>`${k}:${v}`).join(';');
+  const metaDesc=(p.bio||'').replace(/\{\(|\)\}/g,'').replace(/"/g,'&quot;');
+  const vc=makeVCard().replace(/\\/g,'\\\\').replace(/`/g,'\\`').replace(/\$/g,'\\$');
 
-  const linksHTML=state.links.map(l=>{
-    const lc=l.color||accent;
-    const cardStyle=l.style||th.cardStyle||'glass';
-    const ghost=l.ghost?`<div class="ghost">👁 ${l.ghost}</div>`:'';
-    const ico=l.icon?`<span class="lt-ico">${l.icon}</span>`:'';
-    const hazeBloom=cardStyle==='haze'?'<div class="haze-bloom"></div>':'';
-    return`<a class="lt-a cs-${cardStyle}" href="${l.url||'#'}" target="_blank" style="--lc:${lc}">
-      ${hazeBloom}
-      <div class="lt-inner">${ico}<span class="lt-lbl">${parseFX(l.label||'Link')}</span><span class="lt-arr">›</span></div>
-      ${ghost}
-    </a>`;
-  }).join('');
+  const amap={fadeUp:'ea-fadeUp',glitchIn:'ea-glitchIn',matrix:'ea-matrix',fade:'ea-fade',zoom:'ea-zoom',slide:'ea-slide',beamScan:'ea-beamScan',magneticSnap:'ea-magneticSnap',staticDissolve:'ea-staticDissolve',liquidPour:'ea-liquidPour'};
 
-  const avGlow=th.avatarGlow?'av-glow':'';
-  const avShape=`av-${p.avatarShape||'circle'}`;
-  const avWrapCls=`lt-av-wrap${th.avatarRing?' has-ring ring-'+(p.avatarShape||'circle'):''}`;
-  const avInner=p.avatar?`<img src="${p.avatar}" alt="">`:`<span style="font-size:34px">👤</span>`;
+  const CFG={
+    entrance:amap[an.entranceAnim]||'ea-fadeUp',
+    speed:an.entranceSpeed||1,
+    stagger:an.stagger!==false,
+    press:an.buttonPress||'ripple',
+    accent,
+    bg:{
+      type:th.bgType||'preset',
+      photos:th.bgType==='photos'?(th.bgPhotos||[]):[],
+      video:th.bgType==='video'?th.bgVideo:null,
+      transition:th.bgTransition||'fade',
+      duration:th.bgDuration||4,
+    },
+    audio:fx.audioFile?{src:fx.audioFile,name:fx.audioName||'Track',autoplay:!!fx.audioAutoplay,loop:fx.audioLoop!==false,reactive:fx.audioReactive!==false}:null,
+  };
 
-  const hasContact=Object.values(c).some(v=>v);
-  const contactHTML=hasContact?`<div class="lt-contact">
-    <div class="ct-title" style="color:${accent}">Contact</div>
-    ${c.phone?`<div class="ct-row"><span class="ct-ico">📞</span>${c.phone}</div>`:''}
-    ${c.email?`<div class="ct-row"><span class="ct-ico">📧</span>${c.email}</div>`:''}
-    ${c.website?`<div class="ct-row"><span class="ct-ico">🌐</span>${c.website}</div>`:''}
-    ${c.instagram?`<div class="ct-row"><span class="ct-ico">📸</span>@${c.instagram}</div>`:''}
-    ${c.twitter?`<div class="ct-row"><span class="ct-ico">🐦</span>@${c.twitter}</div>`:''}
-    ${c.tiktok?`<div class="ct-row"><span class="ct-ico">🎵</span>@${c.tiktok}</div>`:''}
-    <button class="save-btn" onclick="saveVCard()">💾 Save to Contacts</button>
-  </div>`:'';
-
-  const vc=makeVCard().replace(/`/g,'\\`');
-
-  const html=`<!DOCTYPE html>
+  return `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>${state.pageTitle||'My Links'}</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&family=Playfair+Display:wght@400;700;900&family=Bebas+Neue&family=Permanent+Marker&family=Space+Mono:wght@400;700&family=Abril+Fatface&family=Comfortaa:wght@400;700&family=Cinzel:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&family=VT323&family=Special+Elite&family=Monoton&family=Lobster&family=Bungee&family=Russo+One&family=Major+Mono+Display&family=UnifrakturMaguntia&family=Rubik+Glitch&family=Righteous&family=Creepster&family=Bungee+Shade&display=swap" rel="stylesheet">
+<meta name="description" content="${metaDesc}">
+<meta property="og:title" content="${(state.pageTitle||'My Links').replace(/"/g,'&quot;')}">
+<meta property="og:description" content="${metaDesc}">
+<meta name="theme-color" content="${accent}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="${fontHref}" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--accent:${accent};--grid:${th.gridColor||'#0066cc'};--br:${th.borderRadius||14}px;}
-body{min-height:100vh;display:flex;justify-content:center;background:#111;font-family:'${th.bodyFont||'Rajdhani'}',sans-serif;color:${textCol};}
-#page{width:100%;max-width:480px;min-height:100vh;padding:50px 24px 50px;display:flex;flex-direction:column;align-items:center;position:relative;}
-.bg-cyberpunk{background:#080014;}.bg-blueprint{background-color:#0a1628;background-image:linear-gradient(var(--grid) 0.5px,transparent 0.5px),linear-gradient(90deg,var(--grid) 0.5px,transparent 0.5px),linear-gradient(rgba(0,100,200,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(0,100,200,.07) 1px,transparent 1px);background-size:80px 80px,80px 80px,16px 16px,16px 16px;}
-.bg-paper{background-color:#f5f0e0;background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(180,150,90,.32) 28px);}
-.bg-notebook{background-color:#f8f8f2;background-image:repeating-linear-gradient(0deg,transparent,transparent 27px,rgba(80,120,220,.18) 28px),linear-gradient(90deg,transparent 44px,rgba(220,80,80,.28) 44px,rgba(220,80,80,.28) 46px,transparent 46px);}
-.bg-vaporwave{background:linear-gradient(180deg,#1a0030,#2d0050,#3a0060);}
-.bg-terminal{background:#001400;}.bg-luxury{background:linear-gradient(180deg,#0d0800,#1a1000);}
-.bg-arctic{background:linear-gradient(180deg,#dceeff,#c0e0ff);}.bg-holo{background:linear-gradient(135deg,#0d001a,#001a0d,#001a1a);}
-.bg-dark{background:#050505;}
-.lt-av-wrap{position:relative;width:96px;height:96px;margin-bottom:14px;}.lt-av{width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.08);overflow:hidden;position:relative;z-index:1;}
-.lt-av img{width:100%;height:100%;object-fit:cover;}.av-circle{border-radius:50%;}.av-square{border-radius:14px;}.av-hex{clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);}
-.av-glow{box-shadow:0 0 10px var(--accent),0 0 20px color-mix(in srgb,var(--accent) 30%,transparent);}
-.lt-av-wrap.has-ring::before{content:'';position:absolute;inset:-3px;z-index:0;background:${accent};animation:ringBreath 2.5s ease-in-out infinite;}
-.lt-av-wrap.has-ring::after{content:'';position:absolute;inset:0;z-index:1;background:var(--page-bg,${T.bgColor||'#080014'});}
-.lt-av-wrap.has-ring.ring-circle::before{border-radius:50%;}
-.lt-av-wrap.has-ring.ring-circle::after{border-radius:50%;}
-.lt-av-wrap.has-ring.ring-square::before{border-radius:17px;}
-.lt-av-wrap.has-ring.ring-square::after{border-radius:14px;}
-.lt-av-wrap.has-ring.ring-hex::before{clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);border-radius:0;}
-.lt-av-wrap.has-ring.ring-hex::after{clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);border-radius:0;}
-.lt-av-wrap.has-ring .lt-av{position:relative;z-index:2;background:transparent;}
-.lt-av-wrap.has-ring{filter:drop-shadow(0 0 6px ${accent});}
-@keyframes ringBreath{0%,100%{opacity:.7;}50%{opacity:1;}}
-@keyframes spin{to{transform:rotate(360deg);}}
-.lt-name{font-size:26px;font-weight:900;text-align:center;margin-bottom:5px;font-family:'${th.font||'Orbitron'}',sans-serif;}
-.lt-bio{font-size:13px;text-align:center;opacity:.7;margin-bottom:22px;max-width:300px;line-height:1.5;}
-.lt-links{width:100%;display:flex;flex-direction:column;gap:9px;}
-.lt-a{width:100%;text-decoration:none;display:block;position:relative;transition:transform .15s;border-radius:var(--br,14px);background:${T.bg||'#080014'};overflow:hidden;}
-.lt-inner{padding:13px 18px;display:flex;align-items:center;gap:10px;transition:all .2s;position:relative;overflow:hidden;
-  -webkit-mask:
-    radial-gradient(circle at 0 0,      transparent var(--br,14px), #000 calc(var(--br,14px) + 7px)) 0    0    / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 0,   transparent var(--br,14px), #000 calc(var(--br,14px) + 7px)) 100% 0    / 51% 51% no-repeat,
-    radial-gradient(circle at 0 100%,   transparent var(--br,14px), #000 calc(var(--br,14px) + 7px)) 0    100% / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 100%,transparent var(--br,14px), #000 calc(var(--br,14px) + 7px)) 100% 100% / 51% 51% no-repeat;
-  mask:
-    radial-gradient(circle at 0 0,      transparent var(--br,14px), #000 calc(var(--br,14px) + 7px)) 0    0    / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 0,   transparent var(--br,14px), #000 calc(var(--br,14px) + 7px)) 100% 0    / 51% 51% no-repeat,
-    radial-gradient(circle at 0 100%,   transparent var(--br,14px), #000 calc(var(--br,14px) + 7px)) 0    100% / 51% 51% no-repeat,
-    radial-gradient(circle at 100% 100%,transparent var(--br,14px), #000 calc(var(--br,14px) + 7px)) 100% 100% / 51% 51% no-repeat;
-}
-.cs-minimal .lt-inner,.cs-brutal .lt-inner{-webkit-mask:none;mask:none;}
-.cs-glass .lt-inner{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:var(--br);backdrop-filter:blur(10px);}
-.cs-glass .lt-inner:hover{background:rgba(255,255,255,.14);border-color:var(--accent);}
-.cs-pill .lt-inner{background:var(--lc,var(--accent));border-radius:100px;font-weight:700;}
-.cs-neon .lt-inner{background:transparent;border:2px solid var(--lc,var(--accent));box-shadow:0 0 10px var(--lc,var(--accent));color:var(--lc,var(--accent));border-radius:var(--br);}
-.cs-minimal .lt-inner{-webkit-mask:none !important;mask:none !important;border-radius:0;background:transparent;border:none;border-bottom:2px solid var(--card-border);padding:13px 4px;box-shadow:none;color:var(--text);}
-.cs-minimal .lt-lbl{font-size:15px;font-weight:600;}
-.cs-minimal .lt-arr{color:var(--accent);opacity:1;font-size:14px;}
-.cs-minimal .lt-inner:hover{border-bottom-color:var(--accent);background:linear-gradient(90deg,rgba(0,0,0,0),color-mix(in srgb,var(--accent) 5%,transparent));transform:translateX(6px);}
-.cs-holo .lt-inner{background:linear-gradient(135deg,rgba(255,0,255,.14),rgba(0,255,255,.14),rgba(255,255,0,.09));border:1px solid rgba(255,255,255,.18);border-radius:var(--br);}
-.cs-retro .lt-inner{background:var(--lc,#ff6600);color:#fff;border-radius:4px;box-shadow:4px 4px 0 rgba(0,0,0,.45);border:2px solid rgba(0,0,0,.25);}
-.cs-brutal .lt-inner{background:#fff;color:#000;border:3px solid #000;border-radius:0;box-shadow:5px 5px 0 #000;}
-.cs-paper .lt-inner{background:rgba(255,255,255,.6);border:1px solid rgba(0,0,0,.15);border-radius:var(--br);color:#222;}
-.cs-obsidian .lt-inner{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border-radius:${th.borderRadius||14}px;border:1px solid rgba(255,255,255,.06);border-top:2px solid var(--lc,${accent});box-shadow:0 18px 40px -8px rgba(0,0,0,.7);color:${T.cardText};backdrop-filter:blur(12px);}
-.cs-slash .lt-inner{background:linear-gradient(135deg,${accent}22,${accent}0d);border:1px solid ${accent}50;border-radius:0;clip-path:polygon(12px 0%,100% 0%,calc(100% - 12px) 100%,0% 100%);color:${T.cardText};}
-.cs-slash .lt-inner::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,${accent},var(--lc,${accent}));pointer-events:none;}
-.cs-haze .lt-inner{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:${th.borderRadius||14}px;backdrop-filter:blur(20px);color:${T.cardText};}
-.cs-haze .haze-bloom{position:absolute;inset:-14px -18px;border-radius:28px;opacity:.42;filter:blur(22px);background:radial-gradient(ellipse,var(--lc,${accent}),transparent 68%);pointer-events:none;}
-.cs-chip .lt-inner{background:rgba(0,0,0,.75);border:1px solid ${accent}60;border-radius:0;clip-path:polygon(9px 0%,calc(100% - 9px) 0%,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0% calc(100% - 9px),0% 9px);color:${accent};font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.8px;}
-.cs-chip .lt-inner::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,${accent}a0 28%,${accent}a0 72%,transparent) top/100% 1px no-repeat,linear-gradient(90deg,transparent,${accent}50 28%,${accent}50 72%,transparent) bottom/100% 1px no-repeat;pointer-events:none;}
-.cs-circuit .lt-inner{background:#050f05;border:1px solid rgba(0,255,65,.3);color:#00ff41;position:relative;-webkit-mask:none !important;mask:none !important;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));letter-spacing:.1em;text-transform:uppercase;font-family:'Space Mono',monospace;text-shadow:0 0 8px rgba(0,255,65,.7);}
-.cs-circuit .lt-inner::before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,255,65,.06) 1px,transparent 1px) 0 0/14px 14px,linear-gradient(0deg,rgba(0,255,65,.06) 1px,transparent 1px) 0 0/14px 14px;pointer-events:none;z-index:0;}
-.cs-circuit .lt-inner::after{content:'';position:absolute;top:4px;left:4px;right:4px;bottom:4px;border:1px solid rgba(0,255,65,.22);-webkit-mask:none !important;mask:none !important;clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));pointer-events:none;z-index:0;}
-.cs-circuit .lt-lbl{color:#00ff41;text-shadow:0 0 8px rgba(0,255,65,.7);font-family:'Space Mono',monospace;position:relative;z-index:1;}
-.cs-circuit .lt-inner:hover{background:#001a00;box-shadow:0 0 18px rgba(0,255,65,.4),inset 0 0 20px rgba(0,255,65,.08);}
-.cs-warrant .lt-inner{background:linear-gradient(160deg,#2a2a2e,#111114 50%,#1e1e22);border:none;color:var(--lc,${accent});clip-path:polygon(12px 0%,calc(100% - 12px) 0%,100% 50%,calc(100% - 12px) 100%,12px 100%,0% 50%);letter-spacing:.1em;text-transform:uppercase;}
-.cs-warrant .lt-inner:hover{box-shadow:0 0 22px rgba(212,175,55,.22);transform:scale(1.03);}
-.cs-carbon .lt-inner{-webkit-mask:none!important;mask:none!important;border-radius:3px;background-color:#141414;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 50%),repeating-linear-gradient(-45deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 1px,transparent 50%),repeating-linear-gradient(45deg,rgba(0,0,0,.15) 25%,rgba(0,0,0,.15) 26%,transparent 26%,transparent 75%),repeating-linear-gradient(-45deg,rgba(0,0,0,.15) 25%,rgba(0,0,0,.15) 26%,transparent 26%,transparent 75%);background-size:8px 8px;border:1px solid rgba(255,255,255,.1);border-top:1px solid rgba(255,255,255,.22);color:var(--card-text,${T.cardText});letter-spacing:.06em;text-transform:uppercase;box-shadow:inset 0 1px 0 rgba(255,255,255,.15),0 3px 10px rgba(0,0,0,.8);}\n.cs-carbon .lt-inner::before{content:'';position:absolute;top:0;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);pointer-events:none;}\n.cs-carbon .lt-arr{opacity:.3;}\n.cs-carbon .lt-inner:hover{border-top-color:rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 5px 18px rgba(0,0,0,.9);transform:translateY(-1px);}
-.cs-velvet .lt-inner{background:linear-gradient(135deg,#3d0a5e 0%,#200838 45%,#4a1070 75%,#2d0850 100%);border:1px solid rgba(200,80,255,.4);border-radius:8px;color:#f0c0ff;overflow:hidden;box-shadow:inset 0 2px 8px rgba(255,255,255,.12),inset 0 -3px 10px rgba(0,0,0,.5),0 5px 18px rgba(100,0,180,.35);}
-.cs-velvet .lt-lbl{color:#f0c0ff;}
-.cs-velvet .lt-arr{color:rgba(220,150,255,.5);}
-.cs-velvet .lt-inner:hover{background:linear-gradient(135deg,#4a1070,#2a0f45 45%,#5a1880 75%,#380d60);box-shadow:inset 0 2px 10px rgba(255,255,255,.18),0 8px 26px rgba(120,0,220,.45);}
-.cs-tensor .lt-inner{background:#0a1628;border:1px solid #1e4080;color:var(--lc,${accent});clip-path:polygon(16px 0%,100% 0%,calc(100% - 16px) 100%,0% 100%);letter-spacing:.12em;text-transform:uppercase;overflow:hidden;}
-.cs-tensor .lt-inner:hover{background:#0e1f3a;border-color:#3a70d0;}
-.cs-sigil .lt-inner{background:#0d0d1a;border:none;color:var(--card-text,${T.cardText});-webkit-mask:none!important;mask:none!important;clip-path:polygon(28px 0%,calc(100% - 28px) 0%,100% 28px,100% calc(100% - 28px),calc(100% - 28px) 100%,28px 100%,0% calc(100% - 28px),0% 28px);letter-spacing:.1em;text-transform:uppercase;position:relative;overflow:visible;}
-.cs-sigil .lt-inner:hover{background:#12122a;box-shadow:0 0 32px rgba(128,96,255,.28);}
-.cs-stencil .lt-a{background:transparent!important;}\n.cs-stencil .lt-inner{-webkit-mask:none!important;mask:none!important;border-radius:0;background:#f5edd6;color:#1a0f00;border:none;outline:3px solid #1a0f00;outline-offset:-3px;letter-spacing:.2em;text-transform:uppercase;font-weight:900;box-shadow:5px 5px 0 rgba(0,0,0,.35);}\n.cs-stencil .lt-inner::before{content:'';position:absolute;inset:4px;border:1px dashed rgba(26,15,0,.2);pointer-events:none;}\n.cs-stencil .lt-lbl{color:#1a0f00;font-weight:900;}\n.cs-stencil .lt-ico{filter:none;}\n.cs-stencil .lt-arr{color:rgba(26,15,0,.4);}\n.cs-stencil .lt-inner:hover{box-shadow:7px 7px 0 rgba(0,0,0,.5);transform:translate(-2px,-2px);}\n.cs-stencil .lt-inner:active{box-shadow:2px 2px 0 rgba(0,0,0,.35);transform:translate(3px,3px);}
-.cs-frost .lt-inner{background:rgba(200,230,255,.1);backdrop-filter:blur(28px) saturate(200%) brightness(1.1);-webkit-backdrop-filter:blur(28px) saturate(200%) brightness(1.1);border:1px solid rgba(180,220,255,.4);border-radius:16px;color:var(--card-text,#d8f0ff);overflow:hidden;box-shadow:0 3px 0 rgba(255,255,255,.35) inset,0 -2px 0 rgba(160,210,255,.2) inset,0 0 0 1px rgba(180,220,255,.15),0 10px 40px rgba(80,160,255,.15);}
-.cs-frost .lt-inner::before{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.04) 35%,transparent 100%);pointer-events:none;}
-.cs-frost .lt-lbl{color:var(--card-text);text-shadow:0 0 12px rgba(150,210,255,.4);}
-.cs-frost .lt-arr{color:rgba(180,220,255,.5);}
-.cs-frost .lt-inner:hover{background:rgba(200,235,255,.18);border-color:rgba(200,230,255,.65);box-shadow:0 3px 0 rgba(255,255,255,.45) inset,0 -2px 0 rgba(160,210,255,.28) inset,0 12px 48px rgba(80,160,255,.25);transform:translateY(-2px);}
-.cs-ticker .lt-inner{background:#000800;border:none;border-top:1px solid rgba(0,255,0,.4);border-bottom:1px solid rgba(0,255,0,.4);border-radius:0;-webkit-mask:none !important;mask:none !important;color:#00dd00;font-family:'Space Mono',monospace;letter-spacing:.05em;text-transform:uppercase;position:relative;overflow:hidden;text-shadow:0 0 6px rgba(0,220,0,.5);}
-.cs-ticker .lt-inner::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.35) 3px,rgba(0,0,0,.35) 4px);pointer-events:none;animation:scanlineMov 10s linear infinite;z-index:0;}
-.cs-ticker .lt-lbl{color:#00dd00;position:relative;z-index:1;}
-.cs-ticker .lt-lbl::before{content:'> ';color:rgba(0,220,0,.5);}
-.cs-ticker .lt-arr{color:#00dd00;opacity:.5;position:relative;z-index:1;}
-.cs-ticker .lt-inner:hover{background:#001200;box-shadow:0 0 10px rgba(0,255,0,.2),inset 0 0 12px rgba(0,255,0,.06);}
-.cs-ingot .lt-inner{background:linear-gradient(170deg,#d4a833 0%,#a07a28 30%,#c89a30 60%,#8a6520 100%);border:none;border-radius:4px;-webkit-mask:none!important;mask:none!important;color:#1a0f00;letter-spacing:0.15em;text-transform:uppercase;font-weight:800;box-shadow:0 1px 0 #ffe870 inset,0 -2px 0 #5a3c10 inset,2px 0 0 #c89030 inset,-2px 0 0 #8a6020 inset,0 8px 0 #4a3010,0 9px 14px rgba(0,0,0,.65);}
-.cs-ingot .lt-lbl{color:#1a0f00;text-shadow:0 1px 0 rgba(255,220,80,.5);}
-.cs-ingot .lt-arr{color:rgba(26,15,0,.35);}
-.cs-ingot .lt-inner:hover{background:linear-gradient(170deg,#e0b840,#b08830,#d8a838,#9a7228);box-shadow:0 1px 0 #fff080 inset,0 -2px 0 #6a4a18 inset,2px 0 0 #d8a040 inset,-2px 0 0 #9a7030 inset,0 8px 0 #5a4020,0 10px 20px rgba(0,0,0,.75);}
-.cs-ingot .lt-inner:active{box-shadow:0 1px 0 rgba(255,220,80,.6) inset,0 3px 0 #4a3010,0 4px 8px rgba(0,0,0,.6);transform:translateY(5px);}
-.cs-warp .lt-inner{background:linear-gradient(90deg,#ff2d9b,#c020e0 35%,#6020e0 65%,#0a0a1a);border:1px solid rgba(255,45,155,.32);border-radius:100px 4px 4px 100px;color:#fff;letter-spacing:.1em;text-transform:uppercase;overflow:hidden;}
-.cs-warp .lt-inner:hover{box-shadow:0 0 32px rgba(192,32,224,.45);transform:scaleX(1.03) translateX(-2px);}
-.cs-cryo .lt-inner{background:radial-gradient(ellipse at 50% 50%,#0d2a4a,#050d1a 70%);border:1px solid rgba(64,144,208,.32);border-radius:5px;color:var(--card-text,${T.cardText});overflow:hidden;box-shadow:inset 0 0 30px rgba(0,80,160,.12),0 4px 20px rgba(0,32,64,.38);}
-.cs-cryo .lt-inner:hover{background:radial-gradient(ellipse at 50% 50%,#0f3560,#070f20 70%);border-color:rgba(96,176,240,.5);transform:scale(1.02);}
-@keyframes sigilShift{0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}}
-@keyframes scanlineMov{0%{background-position:0 0;}100%{background-position:0 100%;}}
-@keyframes ea-beamScan{0%{clip-path:inset(0 0 100% 0);opacity:0;}10%{opacity:1;}100%{clip-path:inset(0 0 0% 0);opacity:1;}}
-@keyframes ea-magneticSnap{0%{transform:translate(var(--tx,-120px),var(--ty,-60px)) rotate(var(--tr,-12deg)) scale(0.6);opacity:0;filter:blur(4px);}55%{transform:translate(4px,-3px) rotate(1deg) scale(1.04);opacity:1;filter:blur(0);}100%{transform:translate(0,0) rotate(0) scale(1);}}
-@keyframes ea-staticDissolve{0%{opacity:0;filter:contrast(20) brightness(2) saturate(0);transform:scale(1.03);}100%{opacity:1;filter:contrast(1) brightness(1) saturate(1);transform:scale(1);}}
-@keyframes ea-liquidPour{0%{clip-path:polygon(0 0,100% 0,100% 0,0 0);opacity:.4;}30%{clip-path:polygon(0 0,100% 0,102% 35%,-2% 28%);opacity:.9;}100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%);opacity:1;}}
-.fx-wireframe{color:transparent;-webkit-text-stroke:1.5px var(--accent);display:inline-block;animation:wireframePulse 2s ease-in-out infinite;filter:drop-shadow(0 0 6px var(--accent));}
-@keyframes wireframePulse{0%,100%{filter:drop-shadow(0 0 5px var(--accent));}50%{filter:drop-shadow(0 0 12px var(--accent));}}
-.lt-lbl{flex:1;font-weight:600;font-size:14px;font-family:'${THEME_BTN_FONT[th.preset]||th.bodyFont||'Rajdhani'}',sans-serif;}
-.lt-ico{font-size:17px;flex-shrink:0;}.lt-arr{opacity:.45;font-size:11px;}
-.ghost{position:absolute;bottom:calc(100% + 7px);left:0;right:0;z-index:100;background:rgba(8,8,20,.96);border:1px solid rgba(0,255,255,.28);border-radius:10px;padding:10px 14px;backdrop-filter:blur(18px);opacity:0;pointer-events:none;transform:translateY(5px);transition:all .18s;font-size:11px;color:rgba(255,255,255,.8);}
-.lt-a:hover .ghost{opacity:1;transform:translateY(0);}
-.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.28);transform:scale(0);animation:ripp .6s linear;pointer-events:none;}
-@keyframes ripp{to{transform:scale(4);opacity:0;}}
-.lt-contact{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px;margin-top:14px;}
-.ct-title{font-size:10px;font-family:'Orbitron',monospace;letter-spacing:2px;opacity:.45;margin-bottom:10px;text-transform:uppercase;}
-.ct-row{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:12px;opacity:.8;}
-.ct-ico{font-size:15px;width:18px;text-align:center;}
-.save-btn{width:100%;margin-top:10px;padding:11px;background:linear-gradient(135deg,#00ff88,#00ccff);color:#000;font-weight:700;border:none;border-radius:9px;cursor:pointer;font-family:'Orbitron',monospace;font-size:10px;letter-spacing:.8px;}
-.corners{position:absolute;inset:0;pointer-events:none;z-index:5;}
-.c-svg{position:absolute;width:56px;height:56px;}
-.c-tl{top:7px;left:7px;}.c-tr{top:7px;right:7px;transform:scaleX(-1);}
-.c-bl{bottom:7px;left:7px;transform:scaleY(-1);}.c-br{bottom:7px;right:7px;transform:scale(-1);}
-.scanlines::before{content:'';position:absolute;inset:0;z-index:25;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.12) 2px,rgba(0,0,0,.12) 4px);}
-.vignette::after{content:'';position:absolute;inset:0;z-index:25;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.7) 100%);}
-@keyframes ea-fadeUp{from{opacity:0;transform:translateY(35px);}to{opacity:1;transform:translateY(0);}}
-#page{animation:ea-fadeUp .7s ease forwards;}
-.fx-glitch{position:relative;display:inline-block;animation:tg 3s infinite;}
-.fx-glitch::before,.fx-glitch::after{content:attr(data-t);position:absolute;top:0;left:0;width:100%;}
-.fx-glitch::before{animation:tg-a 3s infinite;clip-path:polygon(0 0,100% 0,100% 33%,0 33%);color:#ff0000;opacity:.8;}
-.fx-glitch::after{animation:tg-b 3s infinite;clip-path:polygon(0 67%,100% 67%,100% 100%,0 100%);color:#00ffff;opacity:.8;}
-@keyframes tg{0%,88%,100%{transform:translate(0);}89%{transform:translate(-2px,1px);}91%{transform:translate(2px,-1px);}93%{transform:translate(-1px,2px);}}
-@keyframes tg-a{0%,88%,100%{transform:translate(0);}90%{transform:translate(3px,-1px);}92%{transform:translate(-3px,1px);}}
-@keyframes tg-b{0%,88%,100%{transform:translate(0);}90%{transform:translate(-3px,2px);}92%{transform:translate(3px,-2px);}}
-.fx-glow{animation:gp 2s ease-in-out infinite;display:inline-block;}
-@keyframes gp{0%,100%{text-shadow:0 0 8px var(--accent),0 0 16px var(--accent);}50%{text-shadow:0 0 16px var(--accent),0 0 32px var(--accent),0 0 50px var(--accent);}}
-.fx-rainbow{animation:rbow 2s linear infinite;display:inline-block;}
-@keyframes rbow{0%{color:#ff0000;}16%{color:#ff7700;}33%{color:#ffff00;}50%{color:#00ff00;}66%{color:#0088ff;}83%{color:#ff00ff;}100%{color:#ff0000;}}
-.fx-chroma{position:relative;display:inline-block;}.fx-chroma::before,.fx-chroma::after{content:attr(data-t);position:absolute;top:0;left:0;opacity:.7;}
-.fx-chroma::before{color:#ff0000;transform:translate(-2px,0);mix-blend-mode:screen;}.fx-chroma::after{color:#00ffff;transform:translate(2px,0);mix-blend-mode:screen;}
-.fx-hologram{display:inline-block;background:linear-gradient(180deg,#00ffff,#ff00ff,#ffff00,#00ffff);background-size:100% 300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:holo-t 3s linear infinite;}
-@keyframes holo-t{0%{background-position:0 0;}100%{background-position:0 100%;}}
-.fx-matrix{display:inline-block;font-family:'VT323',monospace;color:#00ff00;text-shadow:0 0 8px #00ff00;}
-.fx-pixel{display:inline-block;font-family:'Press Start 2P',monospace;font-size:.65em;}
-.fx-crt{display:inline-block;text-shadow:2px 0 2px rgba(255,0,0,.3),-2px 0 2px rgba(0,255,255,.3);}
-.fx-offset{display:inline-block;text-shadow:3px 3px 0 var(--accent);}
-.fx-blocky{display:inline-block;font-family:'Bebas Neue',sans-serif;letter-spacing:4px;font-size:1.2em;}
-.fx-wire{display:inline-block;color:transparent;-webkit-text-stroke:1px var(--accent);}
-.fx-shake{display:inline-block;animation:shk .5s ease-in-out infinite;}
-@keyframes shk{0%,100%{transform:translateX(0);}25%{transform:translateX(-3px);}75%{transform:translateX(3px);}}
-.fx-float{display:inline-block;animation:flt 2s ease-in-out infinite;}
-@keyframes flt{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
-.lt-logos{width:100%;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px;margin-top:18px;padding:12px 8px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;}
-.lt-logo-item{position:relative;width:52px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.05);transition:filter .05s,transform .1s;}
-.lt-logo-item img{width:100%;height:100%;object-fit:contain;}
-</style></head>
+html,body{min-height:100%;}
+body{background:${T.bgColor||'#111'};font-family:'${th.bodyFont||'Rajdhani'}',sans-serif;color:var(--text);}
+</style>
+<style>${pageCSS}</style>
+<style>
+/* export overrides — page fills the viewport instead of the phone frame */
+#ltpage{min-height:100vh;max-width:520px;margin:0 auto;padding:56px 22px 44px;}
+.lt-lbl{font-family:'${THEME_BTN_FONT[th.preset]||th.bodyFont||'Rajdhani'}',sans-serif;}
+#nfc-writer{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:500;display:none;align-items:center;gap:10px;background:rgba(0,0,0,.85);border:1px solid ${accent};border-radius:12px;padding:10px 14px;color:#fff;font-size:12px;backdrop-filter:blur(10px);font-family:'Space Mono',monospace;max-width:92vw;}
+#nfc-writer button{background:${accent};color:#000;border:none;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer;font-size:11px;letter-spacing:.5px;flex-shrink:0;}
+</style>
+</head>
 <body>
-<div id="page" class="${bgcls} ${fx.scanlines?'scanlines':''} ${fx.vignette?'vignette':''}">
-  ${cornersHTML(th.cornerStyle,accent)}
-  <div class="${avWrapCls}"><div class="lt-av ${avShape} ${avGlow}">${avInner}</div></div>
-  <div class="lt-name">${parseFX(p.name||'Your Name')}</div>
-  <div class="lt-bio">${parseFX(p.bio||'')}</div>
-  <div class="lt-links">${linksHTML}</div>
-  ${contactHTML}
-  ${(state.logos&&state.logos.filter(l=>l.image).length)?`<div class="lt-logos">${state.logos.filter(l=>l.image).map(lg=>`<div class="lt-logo-item"><img src="${lg.image}" alt="logo"></div>`).join('')}</div>`:''}
+<div id="ltpage" class="${pageClasses()}" style="${varsInline}">
+${buildPageHTML('export')}
 </div>
+<div id="nfc-writer"><span id="nfc-writer-msg">Write this page to an NFC tag</span><button onclick="nfcSelfWrite()">📡 WRITE</button></div>
 <script>
-function saveVCard(){const vc=\`${vc}\`;const b=new Blob([vc],{type:'text/vcard'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='contact.vcf';a.click();URL.revokeObjectURL(u);}
-document.querySelectorAll('.lt-a').forEach(a=>{a.addEventListener('click',e=>{const i=a.querySelector('.lt-inner');const r=i.getBoundingClientRect();const rp=document.createElement('span');rp.className='ripple';const s=Math.max(r.width,r.height)*2;rp.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px;position:absolute;';i.appendChild(rp);setTimeout(()=>rp.remove(),700);});});
+var CFG=${JSON.stringify(CFG)};
+function saveContact(){var vc=\`${vc}\`;var b=new Blob([vc],{type:'text/vcard'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download='contact.vcf';a.click();URL.revokeObjectURL(u);}
+
+// ── audio reactor — the builder's exact function, embedded verbatim ──
+var audioReactFX=${audioReactFX.toString()};
+
+// ── entrance (same animation names as the builder preview) ──
+(function(){
+  var pg=document.getElementById('ltpage');
+  var dur=0.75/CFG.speed;
+  pg.style.animation=CFG.entrance+' '+dur.toFixed(2)+'s ease both';
+  setTimeout(function(){pg.style.animation='';},dur*1000+600);
+  if(CFG.stagger){
+    var kids=pg.querySelectorAll('.lt-av-wrap,.lt-name,.lt-bio,.audio-bar,.lt-links,.lt-contact,.lt-logos');
+    kids.forEach(function(el,i){
+      el.style.opacity='0';
+      el.style.animation='ea-fadeUp '+(0.45/CFG.speed).toFixed(2)+'s '+(i*0.08/CFG.speed).toFixed(2)+'s ease both';
+      setTimeout(function(){el.style.opacity='';el.style.animation='';},1800);
+    });
+  }
+})();
+
+// ── ripple press ──
+if(CFG.press==='ripple'){document.querySelectorAll('.lt-a').forEach(function(a){a.addEventListener('click',function(e){var i=a.querySelector('.lt-inner');if(!i)return;var r=i.getBoundingClientRect();var rp=document.createElement('span');rp.className='ripple';var s=Math.max(r.width,r.height)*2;rp.style.cssText='width:'+s+'px;height:'+s+'px;left:'+(e.clientX-r.left-s/2)+'px;top:'+(e.clientY-r.top-s/2)+'px;';i.appendChild(rp);setTimeout(function(){rp.remove();},700);});});}
+
+// ── background media (photos slideshow / video loop) ──
+(function(){
+  var layer=document.getElementById('ltBgLayer');var pg=document.getElementById('ltpage');
+  if(CFG.bg.type==='photos'&&CFG.bg.photos.length){
+    pg.classList.add('has-bg-media');
+    CFG.bg.photos.forEach(function(src,i){var s=document.createElement('div');s.className='lt-bg-slide tr-'+CFG.bg.transition+(i===0?' active':'');s.style.backgroundImage='url('+src+')';layer.appendChild(s);});
+    if(CFG.bg.photos.length>1){var idx=0;setInterval(function(){var slides=layer.querySelectorAll('.lt-bg-slide');if(!slides.length)return;slides[idx].classList.remove('active');idx=(idx+1)%slides.length;slides[idx].classList.add('active');},Math.max(1,CFG.bg.duration)*1000);}
+  } else if(CFG.bg.type==='video'&&CFG.bg.video){
+    pg.classList.add('has-bg-media');
+    var v=document.createElement('video');v.className='lt-bg-video';v.src=CFG.bg.video;v.autoplay=true;v.loop=true;v.muted=true;v.playsInline=true;layer.appendChild(v);v.play().catch(function(){});
+  }
+})();
+
+// ── audio player + reactive analyser ──
+var _audio=null,_ctx=null,_an=null,_playing=false;
+function togglePlay(){
+  if(!CFG.audio)return;
+  if(!_audio){_audio=new Audio();_audio.src=CFG.audio.src;_audio.loop=CFG.audio.loop;_audio.ontimeupdate=function(){var f=document.getElementById('aprog-fill');if(f&&_audio.duration)f.style.width=(_audio.currentTime/_audio.duration*100)+'%';};_audio.onended=function(){_playing=false;syncBtn();};}
+  if(_playing){_audio.pause();_playing=false;}
+  else{
+    if(_ctx&&_ctx.state==='suspended')_ctx.resume();
+    _audio.play();_playing=true;
+    if(CFG.audio.reactive&&!_an){try{_ctx=new(window.AudioContext||window.webkitAudioContext)();_an=_ctx.createAnalyser();_an.fftSize=256;var src=_ctx.createMediaElementSource(_audio);src.connect(_an);_an.connect(_ctx.destination);}catch(e){}}
+  }
+  syncBtn();
+}
+function syncBtn(){var b=document.getElementById('aplay-btn');if(b)b.textContent=_playing?'⏸':'▶';}
+function seekAudio(e){if(!_audio||!_audio.duration)return;var r=e.currentTarget.getBoundingClientRect();_audio.currentTime=((e.clientX-r.left)/r.width)*_audio.duration;}
+if(CFG.audio&&CFG.audio.autoplay){togglePlay();}
+
+// ── idle-or-live reactor loop (same synthetic idle math as the builder) ──
+(function(){var idle=new Uint8Array(128);function f(){requestAnimationFrame(f);var d=idle;if(_an&&_playing&&CFG.audio&&CFG.audio.reactive){_an.getByteFrequencyData(d);}else{var t=Date.now()/900;for(var i=0;i<128;i++)d[i]=Math.abs(Math.sin(t+i*.15))*35+8;}audioReactFX(d,CFG.accent);}f();})();
+
+// ── NFC self-writer: open this hosted page with ?nfc appended on Android
+//    Chrome and write the tag straight from the page — no app needed. ──
+function nfcSelfWrite(){
+  var msg=document.getElementById('nfc-writer-msg');
+  var url=location.origin+location.pathname;
+  try{
+    var nd=new NDEFReader();
+    msg.textContent='Hold a tag to the back of your phone…';
+    nd.write({records:[{recordType:'url',data:url}]}).then(function(){msg.textContent='✓ Tag written — tap it to open this page';}).catch(function(e){msg.textContent='✗ '+e.message;});
+  }catch(e){msg.textContent='✗ '+e.message;}
+}
+if(('NDEFReader' in window)&&/[?#&]nfc/.test(location.search+location.hash)){document.getElementById('nfc-writer').style.display='flex';}
 <\/script>
 </body></html>`;
+}
 
+function exportHTML(){
+  const html=buildExportHTML();
   const blob=new Blob([html],{type:'text/html'});
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');a.href=url;
-  a.download=`${(state.pageTitle||'linktree').replace(/\s+/g,'-').toLowerCase()}.html`;
+  a.download=`${(state.pageTitle||'hyperl').replace(/\s+/g,'-').toLowerCase()}.html`;
   a.click();URL.revokeObjectURL(url);
-  toast('✓ Exported as standalone HTML!');
+  toast('✓ Exported — same engine as preview, NFC self-writer included');
 }
 
 // ═══════════════════════════════════════════════════
@@ -2225,13 +2487,16 @@ function writeNFC(){
   status.textContent='';
 
   const hasNFC='NDEFReader' in window;
+  const vcardBtn=document.getElementById('nfc-vcard-btn');
   if(hasNFC){
-    note.textContent='Android Chrome detected. Enter your hosted page URL, hold an NFC tag to the back of your device, then tap Write.';
+    note.textContent='Android Chrome detected — this browser can write tags directly. Enter your hosted page URL, hold an NFC tag to the back of your device, then tap Write. Or write your contact card so a tap opens "Add Contact".';
     writeBtn.style.display='';
+    vcardBtn.style.display='';
     copyBtn.style.display='none';
   } else {
-    note.textContent='Web NFC requires Android + Chrome. On this device, copy the URL and use an app like NFC Tools or NFC TagWriter to write it to your tag.';
+    note.textContent='This browser can\'t write tags (Web NFC = Android Chrome only). Easiest path: use the no-app phone flow below. Fallback: copy the URL into any NFC writer app.';
     writeBtn.style.display='none';
+    vcardBtn.style.display='none';
     copyBtn.style.display='';
   }
 
@@ -2256,6 +2521,26 @@ async function doNFCWrite(){
   }catch(e){
     status.textContent='✗ '+e.message;
     btn.disabled=false;btn.textContent='WRITE TO TAG';
+  }
+}
+
+async function doNFCWriteVcard(){
+  const status=document.getElementById('nfc-status');
+  const btn=document.getElementById('nfc-vcard-btn');
+  const vc=makeVCard();
+  // NTAG213 fits ~137 bytes of NDEF payload — warn instead of failing silently
+  const bytes=new TextEncoder().encode(vc);
+  try{
+    status.textContent=`📇 ${bytes.length}B vCard — hold tag to back of device...`;
+    btn.disabled=true;
+    const ndef=new NDEFReader();
+    await ndef.write({records:[{recordType:'mime',mediaType:'text/vcard',data:bytes}]});
+    status.style.color='#00ff88';
+    status.textContent='✓ Contact card written! Tap → Add Contact.';
+    setTimeout(()=>{btn.disabled=false;status.style.color='#ff6600';},3000);
+  }catch(e){
+    status.textContent=bytes.length>400?`✗ ${e.message} — vCard is ${bytes.length}B; small tags (NTAG213) hold ~137B. Use an NTAG215/216 tag or trim contact fields.`:'✗ '+e.message;
+    btn.disabled=false;
   }
 }
 
@@ -2339,6 +2624,8 @@ window.addEventListener('DOMContentLoaded',()=>{
   syncToggles();
   renderLinks();
   renderLogos();
+  renderPresetChips();
+  syncSurfaceUI();
   render();
   syncBgUI();
   applyBgMedia();
