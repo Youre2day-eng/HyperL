@@ -1,5 +1,20 @@
 # Changelog
 
+## v22.2
+
+### Fixed
+- **Stamp was still broken** — the perforation `mask` tiled across the *entire* card, punching dot-holes through the label itself. The card rendered as a field of black dots with no readable text. Perforation is now an edge-only decoration painted in the page colour; the label is never masked.
+
+### Added
+- **Text alignment** — Left / Center / Right. There was no way to centre a label before; every card was locked to icon-left, label-left, arrow-right.
+- **Emoji browser** — 160 curated icons in 10 groups (Contact, Social, Money, Food, Beauty, Trades, Creative, Body, Nature, Symbols). Click to set a link icon instead of hunting for a keyboard.
+- **Motion personalities** — Still / Calm / Lively / Cinematic. One choice sets entrance speed, stagger, idle and global tempo together, with a plain-English hint under the control. Presets carry their own.
+- **Loading sweep** — an accent scan-line and glow that plays once on open, in the builder preview and in every export.
+- **14 more base palettes** (34 total): Midnight, Rose, Olive, Copper, Slate, Volt, Plum, Teal, Mustard, Cobalt, Bone, Char, Coral, Moss.
+- **10 more looks** (36 total): Nail Tech, Pet Groomer, Bakery, Brewery, Rapper/Label, Fitness Studio, Notary/Legal, Tour/Travel, Car Sales, Club Night.
+
+Verified: 34 palettes x 36 presets render with no faint labels and no dangling table references.
+
 ## v22.1
 
 ### Fixed
